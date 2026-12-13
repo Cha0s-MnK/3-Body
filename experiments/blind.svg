@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="655" viewBox="0 0 920 655">
+<title>Independent binary scattering benchmark</title>
+<rect width="920" height="655" fill="white"/><g font-family="Arial,sans-serif" fill="#142D45">
+<text x="24" y="34" font-weight="700" font-size="23">Phase-free prediction on independent Brutus exits</text>
+<text x="24" y="60" font-weight="400" font-size="14">Three-seed means. Accuracy uses confirmed exits. Integration steps cover all 900 draws.</text>
+<text x="24" y="101" font-weight="700" font-size="17">Exchange only   /   253 exits</text>
+<text x="238" y="101" font-weight="400" font-size="13">Pass rate   ·   0–50%</text>
+<text x="24" y="132" font-weight="400" font-size="14">Previous experts</text>
+<rect x="238" y="118" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="118" width="73.52" height="16" fill="#0B827A"/>
+<text x="716" y="132" font-weight="600" font-size="14">7.9%</text>
+<text x="24" y="161" font-weight="400" font-size="14">Extra training</text>
+<rect x="238" y="147" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="147" width="79.65" height="16" fill="#0B827A"/>
+<text x="716" y="161" font-weight="600" font-size="14">8.6%</text>
+<text x="24" y="190" font-weight="400" font-size="14">Conservation loss</text>
+<rect x="238" y="176" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="176" width="85.77" height="16" fill="#0B827A"/>
+<text x="716" y="190" font-weight="600" font-size="14">9.2%</text>
+<text x="24" y="219" font-weight="400" font-size="14">Reflected features</text>
+<rect x="238" y="205" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="205" width="183.80" height="16" fill="#0B827A"/>
+<text x="716" y="219" font-weight="600" font-size="14">19.8%</text>
+<text x="24" y="248" font-weight="400" font-size="14">Reflected + conservation</text>
+<rect x="238" y="234" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="234" width="197.27" height="16" fill="#0B827A"/>
+<text x="716" y="248" font-weight="600" font-size="14">21.2%</text>
+<text x="24" y="277" font-weight="400" font-size="14">Plus velocity projection</text>
+<rect x="238" y="263" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="263" width="170.32" height="16" fill="#0B827A"/>
+<text x="716" y="277" font-weight="600" font-size="14">18.3%</text>
+<text x="24" y="334" font-weight="700" font-size="17">All   /   708 exits</text>
+<text x="238" y="334" font-weight="400" font-size="13">Pass rate   ·   0–100%</text>
+<text x="798" y="334" font-weight="700" font-size="13">RK4 steps</text>
+<text x="24" y="367" font-weight="400" font-size="14">Previous long gate</text>
+<rect x="238" y="353" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="353" width="185.65" height="16" fill="#214D78"/>
+<text x="716" y="367" font-weight="600" font-size="14">39.9%</text>
+<text x="798" y="367" font-weight="400" font-size="14">0.93 M</text>
+<text x="24" y="398" font-weight="400" font-size="14">Switch at radius 5</text>
+<rect x="238" y="384" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="384" width="392.10" height="16" fill="#214D78"/>
+<text x="716" y="398" font-weight="600" font-size="14">84.3%</text>
+<text x="798" y="398" font-weight="400" font-size="14">0.75 M</text>
+<text x="24" y="429" font-weight="400" font-size="14">Capped integration</text>
+<rect x="238" y="415" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="415" width="383.34" height="16" fill="#214D78"/>
+<text x="716" y="429" font-weight="600" font-size="14">82.4%</text>
+<text x="798" y="429" font-weight="400" font-size="14">2.53 M</text>
+<text x="24" y="460" font-weight="400" font-size="14">Reflected + capped</text>
+<rect x="238" y="446" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="446" width="393.19" height="16" fill="#0B827A"/>
+<text x="716" y="460" font-weight="600" font-size="14">84.6%</text>
+<text x="798" y="460" font-weight="400" font-size="14">2.63 M</text>
+<text x="24" y="491" font-weight="400" font-size="14">Adaptive 60</text>
+<rect x="238" y="477" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="477" width="386.62" height="16" fill="#214D78"/>
+<text x="716" y="491" font-weight="600" font-size="14">83.1%</text>
+<text x="798" y="491" font-weight="400" font-size="14">20.94 M</text>
+<text x="24" y="522" font-weight="400" font-size="14">Adaptive 80</text>
+<rect x="238" y="508" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="508" width="440.26" height="16" fill="#214D78"/>
+<text x="716" y="522" font-weight="600" font-size="14">94.7%</text>
+<text x="798" y="522" font-weight="400" font-size="14">22.44 M</text>
+<text x="24" y="553" font-weight="400" font-size="14">Full medium</text>
+<rect x="238" y="539" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="539" width="449.89" height="16" fill="#214D78"/>
+<text x="716" y="553" font-weight="600" font-size="14">96.8%</text>
+<text x="798" y="553" font-weight="400" font-size="14">3.11 M</text>
+<text x="24" y="584" font-weight="400" font-size="14">Full fine</text>
+<rect x="238" y="570" width="465" height="16" fill="#edf2f6"/>
+<rect x="238" y="570" width="465.00" height="16" fill="#214D78"/>
+<text x="716" y="584" font-weight="600" font-size="14">100.0%</text>
+<text x="798" y="584" font-weight="400" font-size="14">25.69 M</text>
+<text x="24" y="629" font-weight="400" font-size="13">Adaptive 60 and 80 refer to validation dispatch percentiles. Step counts exclude neural inference.</text>
+</g></svg>
