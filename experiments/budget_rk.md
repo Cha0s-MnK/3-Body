@@ -1,0 +1,5 @@
+# Direct integration control
+
+Run as for [orbit_frame](orbit_frame.md), replacing the script name by budget_rk.py. Uses the same accepted endpoints and error thresholds. All unresolved, invalid or budget-exhausted predictions fail. This is a numerical control, not ML. No trajectory labels enter Solve. The first detected qualifying outgoing crossing is localized by 24 bisections from the left endpoint, each using an RK4 step. Crossings inside a single integration step can be missed. Step counts exclude event localization and are not wall-clock times. Only use this experimental integrator in a comparison with independently converged labels.
+
+For each step take the minimum over pairs of eta times r/sqrt(v^2+(mi+mj)/r). The absolute time cap is 100 initial binary periods. Run each eta once to 2048 steps and truncate its prefix for lower budgets. At 512 steps the test counts for eta 0.30, 0.15 and 0.075 are 446, 429 and 169 of 577. At 2048 steps the counts are 453, 526 and 518. Decreasing the step size can exhaust a fixed budget even when completed encounters are accurate. See [all settings](budget_rk.csv).
