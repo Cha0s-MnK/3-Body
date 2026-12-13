@@ -78,7 +78,17 @@ def run():
             full=np.full(len(raw["k"]),-1)
             full[raw["k"]>=0]=ok
             if group=="trusted":
-                np.testing.assert_allclose(conf,lock["score"][raw["ids"]-300],atol=1e-4)
+                # FP32 kernels can change with batch shape. Replay the original
+                # ranking in the original five blocks, including nonselected rows.
+                replay=[]
+                pool=np.load(ROOT/"inputs.npy",mmap_mode="r")[300:100300]
+                for block in np.array_split(pool,5):
+                    _,xx,skip=propose(models,block)
+                    replay.append(np.where(skip,-1,clf(xx)))
+                np.testing.assert_allclose(np.concatenate(replay),lock["score"],atol=1e-10)
+                fixed=lock["score"][raw["ids"]-300]
+                print("max rebatching score shift",np.max(abs(conf-fixed)))
+                conf=fixed
             for i,xx in enumerate(raw["x"]):
                 audit.writerow([group,raw["ids"][i],cached(xx,0),cached(xx,1),
                                 cached(xx,2) if raw["bits"][i]==192 else "",raw["k"][i],
