@@ -6,7 +6,7 @@ from audit_endpoints import Jacobi, Norm, Com
 from budget_rk import Step, Energy
 
 
-def Compile(radius_out=20):
+def Compile(radius_out=20,per_row=False):
     if not np.isfinite(radius_out) or radius_out <= 0:
         raise ValueError('Positive crossing radius required')
     # Generate straight-line scalar instructions for each of the four RK stages.
@@ -79,6 +79,9 @@ mul.wide.u32 offset,idx,208;
 add.u64 ptr,ptr,offset;
 ld.param.u32 left,[limit];
 """
+    if per_row:
+        # Column 25 carries a positive row budget on input and unused steps on return.
+        head += "ld.global.f64 d25,[ptr+200];\ncvt.rzi.u32.f64 n,d25;\nmin.u32 left,left,n;\n"
     head += ''.join(f'ld.global.f64 d{i},[ptr+{8*i}];\n' for i in range(24))
     kernel = Kernel(head+'loop:\n'+'\n'.join(lines),'.param .u64 data,.param .u32 size,.param .u32 limit')
     kernel.radius_out = radius_out
