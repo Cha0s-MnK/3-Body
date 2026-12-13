@@ -1,0 +1,17 @@
+eta,mode,status,n,valid,early,steps,strict,median_batch_s
+0.15,gate,accepted,577,554,232,,527,
+0.15,gate,window_unconfirmed,121,10,0,,,
+0.15,gate,precision_disagreement,22,5,0,,,
+0.15,gate,all,720,569,232,442168,,0.7869
+0.15,direct,accepted,577,554,0,,526,
+0.15,direct,window_unconfirmed,121,10,0,,,
+0.15,direct,precision_disagreement,22,5,0,,,
+0.15,direct,all,720,569,0,498460,,0.799829
+0.1,gate,accepted,577,558,165,,542,
+0.1,gate,window_unconfirmed,121,11,0,,,
+0.1,gate,precision_disagreement,22,8,0,,,
+0.1,gate,all,720,577,165,795963,,1.377315
+0.1,direct,accepted,577,558,0,,542,
+0.1,direct,window_unconfirmed,121,11,0,,,
+0.1,direct,precision_disagreement,22,8,0,,,
+0.1,direct,all,720,577,0,847351,,1.467624

@@ -12,6 +12,10 @@ The [archive audit](data/validation/README.md) recovers 8,052 accepted endpoints
 - [Numerical control](experiments/budget_rk.md) and [Kepler propagation](experiments/kepler_tail.md) quantify the cost of neglecting residual tides.
 - [Classifier study](experiments/switch_gate.md) and [online timings](experiments/online_gate.md) show when selective propagation saves steps and when screening costs erase the savings.
 
+- [Component and phase diagnostics](experiments/diagnostics.md) identify sensitivity to the inner orbit and the outer direction.
+- [Full test population](experiments/all_entries.md) includes the 143 entries without accepted endpoints in timing.
+- [Volume-only v2](data/manifests/README.md) has a frozen design and 8,000 reproducible initial conditions. No new reference labels yet.
+
 ## Repository guide
 
 - [Data validation](data/validation/) checks published counts in the two reports against their individual sampling bins. Run `python data/validation/check_counts.py` with Python 3.9+ from the repository root. This check uses only the standard library and does not run Brutus.
@@ -29,10 +33,10 @@ Check all three candidate pairs. Stop at the first outward crossing of 20 a₀ r
 
 | Campaign | Entries | Independent | Related neighbors | Accepted endpoints |
 | --- | ---: | ---: | ---: | ---: |
-| Before Stage A | 5,200 | 4,900 | 300 | See original archives |
+| Before Stage A | 5,200 | 4,900 | 300 | 4,204 |
 | [Stage A](docs/stage-a-validation-report.md) | 1,200 | 1,000 | 200 | 977 |
 | [Broad v1](docs/broad-validation-report.md) | 3,600 | 3,600 | 0 | 2,871 |
-| Total | 10,000 | 9,500 | 500 | Not aggregated here |
+| Total | 10,000 | 9,500 | 500 | 8,052 |
 
 The first row follows by subtraction from the pre-Broad totals. The earlier 2,000-entry pilot is not counted as a separate campaign. Broad v1 held out 720 independent test entries. Of these, 453 in-domain and 124 heavier-intruder cases have accepted labels (577/720, 80.1%). Keep the other 143 in the coverage report.
 
@@ -49,7 +53,7 @@ Adding 1,597 in-domain labels brought the training set to 5,388 endpoints. On th
 
 1. Recover the original Broad model weights and evaluation scripts against the [inventory](docs/inputs.md). Reproduce the baseline before comparing new runs.
 2. Separate escaper direction and speed errors from the surviving binary's phase and relative velocity errors. Report results conditional on correct pair identification alongside the unconditional pass rate.
-3. Follow the [volume-only v2 protocol](docs/brutus-volume-only-handoff.md). Freeze 8,000 independent in-domain entries before integration (6,400 train, 800 validation, 800 test). Add accepted labels from nested 1,600 / 3,200 / 6,400 training entries to the same 5,388-label baseline. Keep the architecture and evaluation sets fixed. About 10,400 total training labels is a planning estimate.
+3. Follow the [volume-only v2 protocol](docs/brutus-volume-only-handoff.md). Use the frozen 8,000 independent in-domain entries (6,400 train, 800 validation, 800 test). Add accepted labels from nested 1,600 / 3,200 / 6,400 training entries to the same 5,388-label baseline. Keep the architecture and evaluation sets fixed. About 10,400 total training labels is a planning estimate.
 4. Compare full-output latency at comparable accuracy and report coverage separately.
 
 Earlier specifications describe [Stage A](docs/brutus-data-generation-handoff.md) and [Broad v1](docs/brutus-broad-expansion-handoff.md). The earlier Stage B proposal is not counted as completed.
