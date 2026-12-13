@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="548" viewBox="0 0 980 548">
+<title>Binary escape accuracy and median batch latency</title>
+<rect width="980" height="548" fill="white"/><g font-family="Arial,sans-serif" fill="#173550">
+<text x="24" y="37" font-weight="700" font-size="24">Binary escape predictions on the same 900 inputs</text>
+<text x="24" y="66" font-weight="400" font-size="14">Median elapsed time after warm-up on one RTX 5070 Ti Laptop GPU. Pass rates use 708 accepted exits.</text>
+<text x="24" y="108" font-weight="700" font-size="15">Method</text>
+<text x="265" y="108" font-weight="700" font-size="15">Batch time</text>
+<text x="388" y="108" font-weight="700" font-size="15">Strict</text>
+<text x="486" y="108" font-weight="700" font-size="15">Free phase</text>
+<text x="656" y="108" font-weight="700" font-size="15">Exchange</text>
+<text x="814" y="108" font-weight="700" font-size="15">Long</text>
+<text x="24" y="141" font-weight="400" font-size="14">Prior neural model</text>
+<text x="265" y="141" font-weight="400" font-size="14">5.1 ms</text>
+<text x="388" y="141" font-weight="400" font-size="14">—</text>
+<rect x="486" y="129" width="84" height="12" fill="#EAF0F3"/>
+<rect x="486" y="129" width="33.14124293785311" height="12" fill="#06857E"/>
+<text x="577" y="141" font-weight="400" font-size="13">39.5%</text>
+<rect x="656" y="129" width="84" height="12" fill="#EAF0F3"/>
+<rect x="656" y="129" width="17.818181818181817" height="12" fill="#06857E"/>
+<text x="747" y="141" font-weight="400" font-size="13">21.2%</text>
+<rect x="814" y="129" width="84" height="12" fill="#EAF0F3"/>
+<rect x="814" y="129" width="0.0" height="12" fill="#06857E"/>
+<text x="905" y="141" font-weight="400" font-size="13">0.0%</text>
+<text x="24" y="174" font-weight="400" font-size="14">Separate escape network</text>
+<text x="265" y="174" font-weight="400" font-size="14">5.7 ms</text>
+<text x="388" y="174" font-weight="400" font-size="14">—</text>
+<rect x="486" y="162" width="84" height="12" fill="#EAF0F3"/>
+<rect x="486" y="162" width="36.77966101694915" height="12" fill="#06857E"/>
+<text x="577" y="174" font-weight="400" font-size="13">43.8%</text>
+<rect x="656" y="162" width="84" height="12" fill="#EAF0F3"/>
+<rect x="656" y="162" width="28.0" height="12" fill="#06857E"/>
+<text x="747" y="174" font-weight="400" font-size="13">33.3%</text>
+<rect x="814" y="162" width="84" height="12" fill="#EAF0F3"/>
+<rect x="814" y="162" width="0.0" height="12" fill="#06857E"/>
+<text x="905" y="174" font-weight="400" font-size="13">0.0%</text>
+<text x="24" y="207" font-weight="400" font-size="14">Constrained + separate</text>
+<text x="265" y="207" font-weight="400" font-size="14">11.4 ms</text>
+<text x="388" y="207" font-weight="400" font-size="14">—</text>
+<rect x="486" y="195" width="84" height="12" fill="#EAF0F3"/>
+<rect x="486" y="195" width="34.24858757062147" height="12" fill="#06857E"/>
+<text x="577" y="207" font-weight="400" font-size="13">40.8%</text>
+<rect x="656" y="195" width="84" height="12" fill="#EAF0F3"/>
+<rect x="656" y="195" width="24.6798418972332" height="12" fill="#06857E"/>
+<text x="747" y="207" font-weight="400" font-size="13">29.4%</text>
+<rect x="814" y="195" width="84" height="12" fill="#EAF0F3"/>
+<rect x="814" y="195" width="0.0" height="12" fill="#06857E"/>
+<text x="905" y="207" font-weight="400" font-size="13">0.0%</text>
+<text x="24" y="240" font-weight="400" font-size="14">Prior hybrid</text>
+<text x="265" y="240" font-weight="400" font-size="14">760.7 ms</text>
+<text x="388" y="240" font-weight="400" font-size="14">—</text>
+<rect x="486" y="228" width="84" height="12" fill="#EAF0F3"/>
+<rect x="486" y="228" width="71.02824858757062" height="12" fill="#06857E"/>
+<text x="577" y="240" font-weight="400" font-size="13">84.6%</text>
+<rect x="656" y="228" width="84" height="12" fill="#EAF0F3"/>
+<rect x="656" y="228" width="75.47826086956522" height="12" fill="#06857E"/>
+<text x="747" y="240" font-weight="400" font-size="13">89.9%</text>
+<rect x="814" y="228" width="84" height="12" fill="#EAF0F3"/>
+<rect x="814" y="228" width="62.02150537634409" height="12" fill="#06857E"/>
+<text x="905" y="240" font-weight="400" font-size="13">73.8%</text>
+<text x="24" y="273" font-weight="400" font-size="14">Separate + selective RK4</text>
+<text x="265" y="273" font-weight="400" font-size="14">361.8 ms</text>
+<text x="388" y="273" font-weight="400" font-size="14">—</text>
+<rect x="486" y="261" width="84" height="12" fill="#EAF0F3"/>
+<rect x="486" y="261" width="71.18644067796609" height="12" fill="#06857E"/>
+<text x="577" y="273" font-weight="400" font-size="13">84.7%</text>
+<rect x="656" y="261" width="84" height="12" fill="#EAF0F3"/>
+<rect x="656" y="261" width="70.6086956521739" height="12" fill="#06857E"/>
+<text x="747" y="273" font-weight="400" font-size="13">84.1%</text>
+<rect x="814" y="261" width="84" height="12" fill="#EAF0F3"/>
+<rect x="814" y="261" width="62.623655913978496" height="12" fill="#06857E"/>
+<text x="905" y="273" font-weight="400" font-size="13">74.6%</text>
+<text x="24" y="306" font-weight="400" font-size="14">Staged RK4</text>
+<text x="265" y="306" font-weight="400" font-size="14">676.4 ms</text>
+<text x="388" y="306" font-weight="400" font-size="14">93.9%</text>
+<rect x="486" y="294" width="84" height="12" fill="#EAF0F3"/>
+<rect x="486" y="294" width="81.27118644067797" height="12" fill="#06857E"/>
+<text x="577" y="306" font-weight="400" font-size="13">96.8%</text>
+<rect x="656" y="294" width="84" height="12" fill="#EAF0F3"/>
+<rect x="656" y="294" width="82.00790513833992" height="12" fill="#06857E"/>
+<text x="747" y="306" font-weight="400" font-size="13">97.6%</text>
+<rect x="814" y="294" width="84" height="12" fill="#EAF0F3"/>
+<rect x="814" y="294" width="63.2258064516129" height="12" fill="#06857E"/>
+<text x="905" y="306" font-weight="400" font-size="13">75.3%</text>
+<text x="24" y="339" font-weight="400" font-size="14">Staged, tighter switch</text>
+<text x="265" y="339" font-weight="400" font-size="14">659.0 ms</text>
+<text x="388" y="339" font-weight="400" font-size="14">95.9%</text>
+<rect x="486" y="327" width="84" height="12" fill="#EAF0F3"/>
+<rect x="486" y="327" width="81.27118644067797" height="12" fill="#06857E"/>
+<text x="577" y="339" font-weight="400" font-size="13">96.8%</text>
+<rect x="656" y="327" width="84" height="12" fill="#EAF0F3"/>
+<rect x="656" y="327" width="82.00790513833992" height="12" fill="#06857E"/>
+<text x="747" y="339" font-weight="400" font-size="13">97.6%</text>
+<rect x="814" y="327" width="84" height="12" fill="#EAF0F3"/>
+<rect x="814" y="327" width="63.2258064516129" height="12" fill="#06857E"/>
+<text x="905" y="339" font-weight="400" font-size="13">75.3%</text>
+<text x="24" y="372" font-weight="400" font-size="14">Full RK4, cap 8,192</text>
+<text x="265" y="372" font-weight="400" font-size="14">233.2 ms</text>
+<text x="388" y="372" font-weight="400" font-size="14">95.1%</text>
+<rect x="486" y="360" width="84" height="12" fill="#EAF0F3"/>
+<rect x="486" y="360" width="80.44067796610169" height="12" fill="#06857E"/>
+<text x="577" y="372" font-weight="400" font-size="13">95.8%</text>
+<rect x="656" y="360" width="84" height="12" fill="#EAF0F3"/>
+<rect x="656" y="360" width="80.34782608695653" height="12" fill="#06857E"/>
+<text x="747" y="372" font-weight="400" font-size="13">95.7%</text>
+<rect x="814" y="360" width="84" height="12" fill="#EAF0F3"/>
+<rect x="814" y="360" width="60.516129032258064" height="12" fill="#06857E"/>
+<text x="905" y="372" font-weight="400" font-size="13">72.0%</text>
+<text x="24" y="405" font-weight="400" font-size="14">Full RK4, cap 16,384</text>
+<text x="265" y="405" font-weight="400" font-size="14">365.0 ms</text>
+<text x="388" y="405" font-weight="400" font-size="14">95.9%</text>
+<rect x="486" y="393" width="84" height="12" fill="#EAF0F3"/>
+<rect x="486" y="393" width="81.27118644067797" height="12" fill="#06857E"/>
+<text x="577" y="405" font-weight="400" font-size="13">96.8%</text>
+<rect x="656" y="393" width="84" height="12" fill="#EAF0F3"/>
+<rect x="656" y="393" width="82.00790513833992" height="12" fill="#06857E"/>
+<text x="747" y="405" font-weight="400" font-size="13">97.6%</text>
+<rect x="814" y="393" width="84" height="12" fill="#EAF0F3"/>
+<rect x="814" y="393" width="63.2258064516129" height="12" fill="#06857E"/>
+<text x="905" y="405" font-weight="400" font-size="13">75.3%</text>
+<text x="24" y="438" font-weight="400" font-size="14">Full RK4, cap 32,768</text>
+<text x="265" y="438" font-weight="400" font-size="14">474.4 ms</text>
+<text x="388" y="438" font-weight="400" font-size="14">95.9%</text>
+<rect x="486" y="426" width="84" height="12" fill="#EAF0F3"/>
+<rect x="486" y="426" width="81.27118644067797" height="12" fill="#06857E"/>
+<text x="577" y="438" font-weight="400" font-size="13">96.8%</text>
+<rect x="656" y="426" width="84" height="12" fill="#EAF0F3"/>
+<rect x="656" y="426" width="82.00790513833992" height="12" fill="#06857E"/>
+<text x="747" y="438" font-weight="400" font-size="13">97.6%</text>
+<rect x="814" y="426" width="84" height="12" fill="#EAF0F3"/>
+<rect x="814" y="426" width="63.2258064516129" height="12" fill="#06857E"/>
+<text x="905" y="438" font-weight="400" font-size="13">75.3%</text>
+<text x="24" y="471" font-weight="400" font-size="14">Full fine RK4</text>
+<text x="265" y="471" font-weight="400" font-size="14">3,602.7 ms</text>
+<text x="388" y="471" font-weight="400" font-size="14">100.0%</text>
+<rect x="486" y="459" width="84" height="12" fill="#EAF0F3"/>
+<rect x="486" y="459" width="84.0" height="12" fill="#06857E"/>
+<text x="577" y="471" font-weight="400" font-size="13">100.0%</text>
+<rect x="656" y="459" width="84" height="12" fill="#EAF0F3"/>
+<rect x="656" y="459" width="84.0" height="12" fill="#06857E"/>
+<text x="747" y="471" font-weight="400" font-size="13">100.0%</text>
+<rect x="814" y="459" width="84" height="12" fill="#EAF0F3"/>
+<rect x="814" y="459" width="84.0" height="12" fill="#06857E"/>
+<text x="905" y="471" font-weight="400" font-size="13">100.0%</text>
+<text x="24" y="508" font-weight="400" font-size="13">All bars use 0–100%. Exchange (253) and long (93) are overlapping subsets, scored with free phase.</text>
+<text x="24" y="530" font-weight="400" font-size="13">A dash means no physical phase prediction for the complete batch. All RK4 rows use η = 0.05 except fine (0.00625).</text>
+</g></svg>
