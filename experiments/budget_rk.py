@@ -29,7 +29,7 @@ def Energy(s,m):
     return .5*(m*Norm(s[:,:,3:])**2).sum(1)-(m*m[:,J]/Norm(Diff(s[:,:,:3]))).sum(1)
 
 
-def Solve(start,m,eta,limit):
+def Solve(start,m,eta,limit,radius_out=20):
     # For any candidate k, R_k = x_k / (1-m_k) in the COM frame.
     idx = np.arange(len(m))
     s,t = start.copy(),np.zeros(len(m))
@@ -49,11 +49,11 @@ def Solve(start,m,eta,limit):
         nxt = Step(s,w,dt)
         cost[idx] = step
         found = np.zeros(len(idx),bool)
-        a,b = np.where((Norm(nxt[:,:,:3])>=20*(1-w)) & (Norm(s[:,:,:3])<20*(1-w)))
+        a,b = np.where((Norm(nxt[:,:,:3])>=radius_out*(1-w)) & (Norm(s[:,:,:3])<radius_out*(1-w)))
         if len(a):
             left,right = np.zeros(len(a)),dt[a]
             row = np.arange(len(a))
-            radius = 20*(1-w[a,b])
+            radius = radius_out*(1-w[a,b])
             for _ in range(24):
                 mid = .5*(left+right)
                 root = Step(s[a],w[a],mid)
