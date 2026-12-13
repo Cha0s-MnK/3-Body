@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 510" width="840" height="510">
+<title>Strict passes among 453 original-range test cases</title>
+<rect width="840" height="510" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#182D40">
+<text x="22" y="31" font-size="21" font-weight="700">Strict passes among 453 test encounters</text>
+<text x="22" y="55" font-size="14" font-weight="400">Bars show the median across three seeds. Black ticks span the seed range. Panels use different scales.</text>
+<text x="22" y="90" font-size="16" font-weight="700">A   Predictions from initial conditions</text>
+<text x="670" y="90" font-size="13" font-weight="400">Scale 0 to 50</text>
+<text x="22" y="122" font-size="14" font-weight="400">Previous elements model</text>
+<rect x="235" y="109" width="460" height="16" fill="#EAF0F4"/>
+<rect x="235" y="109" width="92.0" height="16" fill="#1D80B3"/>
+<path d="M317.8,111v12m0,-6h27.60000000000001m0,-6v12" stroke="#17283A" stroke-width="1.6" fill="none"/>
+<text x="708" y="122" font-size="15" font-weight="700">10</text>
+<text x="745" y="122" font-size="12" font-weight="400">(9–12)</text>
+<text x="22" y="158" font-size="14" font-weight="400">Mean longitude</text>
+<rect x="235" y="145" width="460" height="16" fill="#EAF0F4"/>
+<rect x="235" y="145" width="92.0" height="16" fill="#1D80B3"/>
+<path d="M317.8,147v12m0,-6h18.400000000000006m0,-6v12" stroke="#17283A" stroke-width="1.6" fill="none"/>
+<text x="708" y="158" font-size="15" font-weight="700">10</text>
+<text x="745" y="158" font-size="12" font-weight="400">(9–11)</text>
+<text x="22" y="194" font-size="14" font-weight="400">Two mean motions</text>
+<rect x="235" y="181" width="460" height="16" fill="#EAF0F4"/>
+<rect x="235" y="181" width="73.6" height="16" fill="#1D80B3"/>
+<path d="M281.0,183v12m0,-6h64.4m0,-6v12" stroke="#17283A" stroke-width="1.6" fill="none"/>
+<text x="708" y="194" font-size="15" font-weight="700">8</text>
+<text x="745" y="194" font-size="12" font-weight="400">(5–12)</text>
+<text x="22" y="230" font-size="14" font-weight="400">Initial mean motion</text>
+<rect x="235" y="217" width="460" height="16" fill="#EAF0F4"/>
+<rect x="235" y="217" width="211.6" height="16" fill="#1D80B3"/>
+<path d="M446.6,219v12m0,-6h36.80000000000001m0,-6v12" stroke="#17283A" stroke-width="1.6" fill="none"/>
+<text x="708" y="230" font-size="15" font-weight="700">23</text>
+<text x="745" y="230" font-size="12" font-weight="400">(23–27)</text>
+<text x="22" y="266" font-size="14" font-weight="400">Direct + geometry</text>
+<rect x="235" y="253" width="460" height="16" fill="#EAF0F4"/>
+<rect x="235" y="253" width="184.0" height="16" fill="#1D80B3"/>
+<path d="M373.0,255v12m0,-6h82.80000000000001m0,-6v12" stroke="#17283A" stroke-width="1.6" fill="none"/>
+<text x="708" y="266" font-size="15" font-weight="700">20</text>
+<text x="745" y="266" font-size="12" font-weight="400">(15–24)</text>
+<text x="22" y="302" font-size="14" font-weight="400">Initial motion + geometry</text>
+<rect x="235" y="289" width="460" height="16" fill="#EAF0F4"/>
+<rect x="235" y="289" width="322.0" height="16" fill="#1D80B3"/>
+<path d="M557.0,291v12m0,-6h9.199999999999989m0,-6v12" stroke="#17283A" stroke-width="1.6" fill="none"/>
+<text x="708" y="302" font-size="15" font-weight="700">35</text>
+<text x="745" y="302" font-size="12" font-weight="400">(35–36)</text>
+<text x="22" y="347" font-size="16" font-weight="700">B   With numerical integration</text>
+<text x="670" y="347" font-size="13" font-weight="400">Scale 0 to 453</text>
+<text x="22" y="379" font-size="14" font-weight="400">Kepler propagation</text>
+<rect x="235" y="366" width="460" height="16" fill="#EAF0F4"/>
+<rect x="235" y="366" width="356.42384105960264" height="16" fill="#15907B"/>
+<path d="M591.4238410596026,368v12m0,-6h0.0m0,-6v12" stroke="#17283A" stroke-width="1.6" fill="none"/>
+<text x="708" y="379" font-size="15" font-weight="700">351</text>
+<text x="745" y="379" font-size="12" font-weight="400">(351–351)</text>
+<text x="22" y="415" font-size="14" font-weight="400">Learned phase correction</text>
+<rect x="235" y="402" width="460" height="16" fill="#EAF0F4"/>
+<rect x="235" y="402" width="368.6092715231788" height="16" fill="#15907B"/>
+<path d="M598.532008830022,404v12m0,-6h5.07726269315674m0,-6v12" stroke="#17283A" stroke-width="1.6" fill="none"/>
+<text x="708" y="415" font-size="15" font-weight="700">363</text>
+<text x="745" y="415" font-size="12" font-weight="400">(358–363)</text>
+<text x="22" y="451" font-size="14" font-weight="400">Full RK4 control</text>
+<rect x="235" y="438" width="460" height="16" fill="#EAF0F4"/>
+<rect x="235" y="438" width="424.4591611479029" height="16" fill="#15907B"/>
+<text x="708" y="451" font-size="15" font-weight="700">418</text>
+<text x="22" y="487" font-size="13" font-weight="400">The RK4 control is deterministic. The two hybrid methods switch at radius 5 when possible.</text>
+</g></svg>
