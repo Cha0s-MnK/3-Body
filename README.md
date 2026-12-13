@@ -4,8 +4,13 @@ Machine learning for accelerating three-body gravitational encounters.
 
 Can a single forward pass predict the full outcome of an isolated binary–single encounter at the accuracy of direct integration?
 
-**Documentation snapshot · 2026-12-13**  
-This snapshot records reported results through Broad v1. It contains the two data validation reports, three campaign specifications and a source inventory. The original archives, manuscript, model weights and executable pipeline have not been verified or included. No results were rerun for this snapshot.
+## Research update · 2026-12-13
+
+The [archive audit](data/validation/README.md) recovers 8,052 accepted endpoints from 10,000 entries. Original ZIPs remain external. New experiments use Python 3.12 and NumPy 2.3.5. The earlier ML and AR-chain+ timings below are historical reports, not reruns.
+
+- [Random feature study](experiments/orbit_frame.md) and [trainable MLPs](experiments/train_mlp.md) reach zero strict passes in the direct prediction task.
+- [Numerical control](experiments/budget_rk.md) and [Kepler propagation](experiments/kepler_tail.md) quantify the cost of neglecting residual tides.
+- [Classifier study](experiments/switch_gate.md) and [online timings](experiments/online_gate.md) show when selective propagation saves steps and when screening costs erase the savings.
 
 ## Repository guide
 
@@ -42,7 +47,7 @@ Adding 1,597 in-domain labels brought the training set to 5,388 endpoints. On th
 
 ## Next experiment · planned
 
-1. Recover and verify the code, frozen IDs, weights and evaluation scripts against the [inventory](docs/inputs.md). Reproduce the baseline before comparing new runs.
+1. Recover the original Broad model weights and evaluation scripts against the [inventory](docs/inputs.md). Reproduce the baseline before comparing new runs.
 2. Separate escaper direction and speed errors from the surviving binary's phase and relative velocity errors. Report results conditional on correct pair identification alongside the unconditional pass rate.
 3. Follow the [volume-only v2 protocol](docs/brutus-volume-only-handoff.md). Freeze 8,000 independent in-domain entries before integration (6,400 train, 800 validation, 800 test). Add accepted labels from nested 1,600 / 3,200 / 6,400 training entries to the same 5,388-label baseline. Keep the architecture and evaluation sets fixed. About 10,400 total training labels is a planning estimate.
 4. Compare full-output latency at comparable accuracy and report coverage separately.

@@ -1,0 +1,5 @@
+# Cross-campaign replication
+
+Run bounded_gate.py --legacy with the setup in [online_gate.md](online_gate.md). This reuses the Broad validation rule and exactly the same training data. The test set consists of 279 + 120 + 160 earlier accepted independent test cases, excluding the 40 Stage A paired perturbations and earlier heavy-intruder OOD roles. This is a cross-campaign check, not a newly blinded test.
+
+Six repetitions per method, alternating order by cyclic permutation. The conservative gate at eta 0.15 keeps the same 473 successes among 559 inputs, with zero failures on its 216 selected early exits. The median batch time falls from 0.707 to 0.637 seconds. At eta 0.10 it retains 505 passes while the median falls from 1.183 to 1.148 seconds. Full [results](legacy_gate.csv). These timings depend on NumPy batching and CPU load.

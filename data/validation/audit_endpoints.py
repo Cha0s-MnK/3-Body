@@ -9,7 +9,7 @@ Bundles = ['4000', 'deep-short-pilot', 'stage-a', 'broad-v1']
 Pairs = np.array([[0, 1, 2], [0, 2, 1], [1, 2, 0]])
 
 
-def Load():
+def Load(legacy=False):
     rows, ids, inputs, families = [], set(), set(), {}
     for batch in Bundles:
         stem = 'brutus-' + batch
@@ -48,6 +48,9 @@ def Load():
     val = (batch=='broad-v1') & (role=='validation')
     test = (batch=='broad-v1') & (role=='test')
     assert (train.sum(),val.sum(),test.sum()) == (5388,278,577)
+    if legacy:
+        test = (role=='test') & (batch!='broad-v1') & (cohort!='paired_neighbor')
+        assert test.sum()==559
     return uid, batch, cohort, x, y, 6-binary.sum(1)-1, train, val, test
 
 

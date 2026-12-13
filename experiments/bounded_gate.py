@@ -118,7 +118,9 @@ def Check(s,t,b,m):
 
 
 if __name__ == '__main__':
-    uid,batch,cohort,x,y,k,train,val,test = Load()
+    import sys
+    legacy = '--legacy' in sys.argv
+    uid,batch,cohort,x,y,k,train,val,test = Load(legacy=legacy)
     initial,truth,_,_ = States(x,y,k)
     print('eta,limit,method,n,valid,early,early_failed,strict,steps,median_seconds,gained,lost')
     for eta,limit in [(.15,2048),(.1,4096)]:
@@ -130,7 +132,7 @@ if __name__ == '__main__':
         cuts = [Threshold(model(X),ok,~fit,tol) for tol in (0,.01)]
         start,m = initial[test],x[test,:3]
         stats = {}
-        for rep in range(3):
+        for rep in range(6 if legacy else 3):
             for mode in np.roll(np.arange(3),rep):
                 tic = perf_counter()
                 if mode==0:
