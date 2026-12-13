@@ -60,8 +60,8 @@
 
 ## 当前执行顺序
 
-1. 已完成候选初值生成、前缀一致性、入口动力学与去重检查。尚未生成新标签。
-2. 下一项工作是验证多通道事件检测与可恢复的高精度积分器。用人工可核验的退化情形、回返和全解离案例做单元测试，审定入口范围和判据后锁定版本。
-3. 对 L0 和固定评估集启动全量积分，报告每条轨迹状态、收敛率和算时，再追加 L1。对每层坚持相同质量要求。纯按时长定额补样的路线已停用。
+1. 已完成候选初值生成、前缀一致性、入口动力学与去重检查。L0 固定为训练序列前 256 个初值。
+2. [l0_v1](../experiments/l0.md) 通过 14 项预检并启动全部 L0 行。当前为数值候选阶段。继续审查独立积分、临界轨迹和候选移交后误差。
+3. 验证集、测试集、L1 和新训练均未启动。保留所有未决及复核样本，禁止用先完成的子集评估 scaling。
 
 方法参考包括 [Sobol 序列的平衡性与前缀约束](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html)和 [PyTorch SobolEngine](https://docs.pytorch.org/docs/stable/generated/torch.quasirandom.SobolEngine.html)。

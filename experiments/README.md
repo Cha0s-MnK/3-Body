@@ -2,6 +2,8 @@
 
 先读[直接 N 体研究计划](../docs/direct-n.md)和[历史经验](../docs/lessons.md)。以下均为孤立三体实验。
 
+[L0 多精度运行与复核](l0.md) · [256 行状态快照](l0_snapshot.csv) · [独立复算](l0_independent.csv)
+
 [嵌套采样计划](../docs/direct-n.md) · [末态判据](../docs/endpoints.md) · [历史长时审计](../docs/long-exit.md) · [原始出口与成本](duration_cost.csv) · [按真实持续时间的 ML 表现](duration_moe.csv)
 
 | 问题 | 证据与入口 |
