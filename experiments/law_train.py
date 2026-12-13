@@ -15,16 +15,17 @@ SEEDS=(42,73,104)
 MIX=8
 
 
-def distribution():
+def distribution(dim=3):
     return nn.Sequential(nn.Linear(21,256),nn.SiLU(),nn.Linear(256,256),nn.SiLU(),
                          nn.Linear(256,256),nn.SiLU(),nn.Linear(256,192),nn.SiLU(),
-                         nn.Linear(192,4+3*MIX*7))
+                         nn.Linear(192,4+3*MIX*(1+2*dim)))
 
 
 def fields(y):
     # First three logits indicate escaper, fourth is no accepted return.
-    z=y[:,4:].reshape(-1,3,MIX,7)
-    return y[:,:4],z[:,:,:,0],z[:,:,:,1:4],z[:,:,:,4:].clamp(-4,1.5)
+    z=y[:,4:].reshape(len(y),3,MIX,-1)
+    loc,logsd=z[:,:,:,1:].chunk(2,dim=-1)
+    return y[:,:4],z[:,:,:,0],loc,logsd.clamp(-4,1.5)
 
 
 def observables(x,a):
@@ -40,8 +41,11 @@ def observables(x,a):
     return np.c_[B,e,Norm(a[:,11:14]),a[:,1]]
 
 
-def train(compact=False):
+def train(compact=False,direct=False):
     prefix="compact_" if compact else ""
+    if direct:
+        assert not compact
+        prefix="direct_"
     x=np.load(OLD/"inputs.npy",mmap_mode="r")[TRAIN]
     a=np.load(ROOT/"compact.npy") if compact else np.load(OLD/"outputs_full.npy",mmap_mode="r")[TRAIN]
     ok=a[:,0]>=0
@@ -52,8 +56,10 @@ def train(compact=False):
     excess=o[:,0]-np.maximum(0,-E)
     e=np.clip(o[:,1],1e-6,1-1e-6)
     target=np.c_[np.log(np.maximum(excess,1e-7)),np.log(e/(1-e)),np.log(o[:,3])]
+    if direct:
+        target=np.c_[np.log(o[:,0]),np.log(e/(1-e)),np.log(o[:,2]**2-.1),np.log(o[:,3])]
     center,scale=target.mean(0),target.std(0)
-    Y=np.zeros((len(x),3))
+    Y=np.zeros((len(x),target.shape[1]))
     Y[ok]=(target-center)/scale
     mean=X.mean(0)*(SX>0)
     std=np.sqrt(((X-mean)**2).mean(0))
@@ -69,7 +75,7 @@ def train(compact=False):
         w.writerow(["seed","epoch","status_ce","continuous_nll","training_rows","clipped_excess"])
         for seed in SEEDS:
             torch.manual_seed(seed)
-            model=distribution().cuda()
+            model=distribution(target.shape[1]).cuda()
             opt=torch.optim.AdamW(model.parameters(),lr=.002,fused=True)
             for epoch in range(60):
                 opt.param_groups[0]["lr"]=.00008+.00192*(1+np.cos(np.pi*epoch/59))/2
@@ -101,4 +107,4 @@ def train(compact=False):
 
 if __name__=="__main__":
     import sys
-    train("--compact" in sys.argv)
+    train("--compact" in sys.argv,"--direct" in sys.argv)
