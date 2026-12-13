@@ -1,0 +1,9 @@
+# Entry vs. incoming orbit frame
+
+From the ZIP directory, set PYTHONPATH to the absolute data/validation folder in this repository and run python /path/to/experiments/orbit_frame.py. Use NumPy 2.3.5, single-threaded BLAS and the inputs in [the audit](../data/validation/README.md). The first four stdout lines identify the archives. Remaining rows form [the results](orbit_frame.csv).
+
+This is a new diagnostic, not the original trained neural network. Fit a three-class escaping-star readout and three pair-specific continuous readouts on frozen Gaussian ReLU features, with ridge penalty 0.005 times each head's training count. Width is per head. Compare raw input against an augmented input (speed at infinity, log pericenter, and axes) and targets rotated into the incoming monopole orbit frame. This comparison changes both features and targets. Random seeds 42, 73 and 104 vary the feature map. The two training sets also differ in sampling mixture.
+
+Each row gives counts except angle (median degrees conditional on correct pair), dr and dv (median maximum per-star vector errors). dir_ok is the count with correct pair and a necessary position bound from the outer separation. vel_ok requires correct pair and velocity tolerance. Both ignore physical validity. valid counts bound inner pairs with outgoing unbound outer motion at 20. Loose thresholds are 2, 5, 0.5 and strict thresholds are 1, 1, 0.1 in P0, a0, v0. Both require a valid state and correct pair. Validation includes both mass ranges. iid and heavy are the separate Broad test subsets. All comparisons are exploratory.
+
+At width 1536 with 5388 labels, the median over seeds of the in-domain median angular error falls from 24.78 to 17.68 degrees. Position error falls from 10.60 to 8.30. The orbit model at width 128 has 53 median loose passes against 43 at width 1536. No scale extrapolation follows from these small random-feature fits.
