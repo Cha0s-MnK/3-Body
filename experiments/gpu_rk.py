@@ -6,7 +6,9 @@ from audit_endpoints import Jacobi, Norm, Com
 from budget_rk import Step, Energy
 
 
-def Compile():
+def Compile(radius_out=20):
+    if not np.isfinite(radius_out) or radius_out <= 0:
+        raise ValueError('Positive crossing radius required')
     # Generate straight-line scalar instructions for each of the four RK stages.
     lines = []
     def reg(i):
@@ -50,7 +52,7 @@ def Compile():
         op('fma.rn',const(2),op('add.rn',j,k),op('add.rn',i,l)) for i,j,k,l in zip(a,b,c,d)])
     lines.append(f'mov.f64 d24,{h};')
     for i in range(3):
-        radius = op('mul.rn',const(20),op('sub.rn',const(1),reg(18+i)))
+        radius = op('mul.rn',const(radius_out),op('sub.rn',const(1),reg(18+i)))
         radius2 = op('mul.rn',radius,radius)
         q = slice(i*6,i*6+3)
         lines.extend([f'setp.lt.f64 p,{dot(s[q])},{radius2};',
@@ -78,7 +80,9 @@ add.u64 ptr,ptr,offset;
 ld.param.u32 left,[limit];
 """
     head += ''.join(f'ld.global.f64 d{i},[ptr+{8*i}];\n' for i in range(24))
-    return Kernel(head+'loop:\n'+'\n'.join(lines),'.param .u64 data,.param .u32 size,.param .u32 limit')
+    kernel = Kernel(head+'loop:\n'+'\n'.join(lines),'.param .u64 data,.param .u32 size,.param .u32 limit')
+    kernel.radius_out = radius_out
+    return kernel
 
 
 def SolveGPU(kernel,x,eta,limit):
@@ -106,7 +110,7 @@ def SolveGPU(kernel,x,eta,limit):
             dt = state[hit,24]
             w = m[rows]
             b = Step(a,w,dt)
-            radius = 20*(1-w)
+            radius = kernel.radius_out*(1-w)
             i,k = np.where((Norm(a[:,:,:3])<radius)&(Norm(b[:,:,:3])>=radius))
             lo,hi = np.zeros(len(i)),dt[i]
             for _ in range(30):
