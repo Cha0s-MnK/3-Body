@@ -35,5 +35,3 @@ def run():
 
 if __name__=="__main__":
     run()
-    from manifold_score import score
-    score(CONFIG)

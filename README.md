@@ -1,30 +1,29 @@
-# 3-Body
+# 3-Body · 直接 N 体模拟中的三体近遇
 
-Machine learning for accelerating three-body gravitational encounters.
+目标是加速直接 N 体积分器中的双星–单星近遇。给定这一次近遇的粒子、时间和环境，求出宿主能够继续积分的状态。默认保留内外轨道相位。当前仓库只有孤立近遇实验，尚未接入宿主。
 
-Can a single forward pass predict the full outcome of an isolated binary–single encounter at the accuracy of direct integration?
+[研究计划与验收标准](docs/direct-n.md) · [废弃路线的经验](docs/lessons.md) · [实验与复现入口](experiments/README.md)
 
-## Research update · 2026-12-13
+## 当前证据
 
-The [archive audit](data/validation/README.md) recovers 8,052 accepted endpoints from 10,000 entries. Original ZIPs remain external. New experiments use Python 3.12 and NumPy 2.3.5. The earlier ML and AR-chain+ timings below are historical reports, not reruns.
+按保存的状态重新评分。900 个独立初值中，708 个有 Brutus 确认的出口，含 253 次交换。以下三种方法都积分内轨道相位。步数包括全部 900 个初值及重算。
 
-- [Random feature study](experiments/orbit_frame.md) and [trainable MLPs](experiments/train_mlp.md) reach zero strict passes in the direct prediction task.
-- [Numerical control](experiments/budget_rk.md) and [Kepler propagation](experiments/kepler_tail.md) quantify the cost of neglecting residual tides.
-- [Classifier study](experiments/switch_gate.md) and [online timings](experiments/online_gate.md) show when selective propagation saves steps and when screening costs erase the savings.
+| 方法 | 通过 / 708 | 较宽组通过 / 128 | 全部 RK4 步数 |
+| --- | ---: | ---: | ---: |
+| 中等精度 | 679 | 123 | 3,112,641 |
+| 中等精度，触发时从入口精细重算 | 708 | 128 | 23,694,009 |
+| 全程精细 | 708 | 128 | 25,685,982 |
 
-- [Component and phase diagnostics](experiments/diagnostics.md) identify sensitivity to the inner orbit and the outer direction.
-- [Direction and magnitude tests](experiments/geometry_errors.md) isolate binary azimuth errors and compare two matched output layers across three seeds.
-- [Full test population](experiments/all_entries.md) includes the 143 entries without accepted endpoints in timing.
-- [Volume-only v2](data/manifests/README.md) has a frozen design and 8,000 reproducible initial conditions. No new reference labels yet.
+[逐组结果](experiments/direct_audit.csv)和[计算成本](experiments/direct_cost.csv)来自同一批输入。较宽组按参考出口的内轨道远心距大于 4 a₀ 划分，仅用于诊断。192 个未确认样本的精度未知。分级重算少用 7.8% 的步数，实际宿主耗时仍待测。
 
-## Repository guide
+这里的通过条件是旧版孤立散射阈值。各方法在各自的出口时刻评分，允许时间差达一个初始周期。即使全部通过，也没有证明能在同一物理时刻安全回写。下一项实验是给分级重算和精细积分加上相同的宿主同步边界，逐粒子检验续积分误差。
 
-- [Data validation](data/validation/) checks published counts in the two reports against their individual sampling bins. Run `python data/validation/check_counts.py` with Python 3.9+ from the repository root. This check uses only the standard library and does not run Brutus.
-- [Experiment index](experiments/README.md) links each data campaign to its protocol and results.
-- [Benchmark](benchmark/README.md) separates label coverage, prediction accuracy and timing.
-- `data/generation/`, `data/manifests/`, `src/{physics,models,training}/`, `plot/` and `paper/` are reserved for future imports.
+## 数据与历史基线
 
-## Prediction task
+[数据审计](data/validation/README.md)覆盖早期 10,000 个输入和 8,052 个已确认出口。[百万样本](experiments/million.md)和[加密积分](experiments/refined.md)提供数值训练标签。原始压缩包、模型权重和工作缓存保留在本地。早期报告中的计时未重跑，以下资料只用于复核历史结果。
+
+
+## Historical isolated benchmark
 
 Start with an inward-moving single star at 5 a₀ from the initial binary's center of mass. Use Newtonian point masses with G = Mtot = a₀ = 1. The proposed encoding uses 12 inputs (three masses, three independent position components and six velocity components in an encounter frame) and 13 continuous targets (elapsed time, six relative position and six relative velocity components). Preserve the initial frame and body IDs through exchanges.
 
@@ -49,12 +48,3 @@ The first row follows by subtraction from the pre-Broad totals. The earlier 2,00
 A strict pass requires the correct surviving pair and simultaneous errors within one initial binary period, one initial semimajor axis and 0.1 v₀ for time, position and velocity, respectively. The timing ratio does not establish a speedup at matched accuracy. These model results come from three-body-model-progress-zh.pdf. Confirm error norms, timing protocol and model revision before reproducing the benchmark.
 
 Adding 1,597 in-domain labels brought the training set to 5,388 endpoints. On the same 453 in-domain test cases, median position error fell from 7.25 to 6.48 a₀ and loose passes increased from 74 to 84. Equal-size replacement with heavier intruders, direction-only training and local differences showed no consistent advantage. In Stage A, even with the correct pair, the typical direction error was about 26° versus a typical allowance of about 3.5°.
-
-## Next experiment · planned
-
-1. Recover the original Broad model weights and evaluation scripts against the [inventory](docs/inputs.md). Reproduce the baseline before comparing new runs.
-2. Separate escaper direction and speed errors from the surviving binary's phase and relative velocity errors. Report results conditional on correct pair identification alongside the unconditional pass rate.
-3. Follow the [volume-only v2 protocol](docs/brutus-volume-only-handoff.md). Use the frozen 8,000 independent in-domain entries (6,400 train, 800 validation, 800 test). Add accepted labels from nested 1,600 / 3,200 / 6,400 training entries to the same 5,388-label baseline. Keep the architecture and evaluation sets fixed. About 10,400 total training labels is a planning estimate.
-4. Compare full-output latency at comparable accuracy and report coverage separately.
-
-Earlier specifications describe [Stage A](docs/brutus-data-generation-handoff.md) and [Broad v1](docs/brutus-broad-expansion-handoff.md). The earlier Stage B proposal is not counted as completed.

@@ -1,4 +1,4 @@
-"""Hard routing with three disjoint expert populations and paired phase ablations."""
+"""Hard routing with three disjoint expert populations and phase supervision."""
 from pathlib import Path
 import numpy as np
 import torch
@@ -43,10 +43,9 @@ def run():
     K,R=[torch.from_numpy(a).long().cuda() for a in (k,route)]
     print(torch.__version__,torch.cuda.get_device_name(),flush=True)
     for seed in model.SEEDS:
-        for name,label,weights in [("gate",None,[0]),("retain",0,[1,0]),
-                                   ("exchange",1,[1,0]),("long",2,[1,0]),
-                                   ("old_exchange",1,[1]),("old_long",2,[1]),
-                                   ("pooled",None,[0])]:
+        for name,label,weights in [("gate",None,[0]),("retain",0,[1]),
+                                   ("exchange",1,[1]),("long",2,[1]),
+                                   ("old_exchange",1,[1]),("old_long",2,[1])]:
             mask=np.ones(len(x),bool) if label is None else route==label
             ids=np.r_[np.flatnonzero(mask[:n]),np.arange(n,len(x))]
             size=len(ids)-len(d["split"])

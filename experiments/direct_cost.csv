@@ -1,0 +1,4 @@
+method,inputs,returned,confirmed,steps_confirmed,steps_unconfirmed,steps_total,retries
+medium,900,748,708,1187395,1925246,3112641,0
+cascade,900,740,708,5265295,18428714,23694009,308
+fine,900,740,708,9182514,16503468,25685982,0

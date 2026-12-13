@@ -9,8 +9,8 @@ d=np.load(SOURCE/"prepared.npz")
 raw=d["X"][-len(d["split"]):]*d["std"]+d["mean"]
 features=np.c_[raw,geometry(raw)]
 print("seed,mode,weight,epoch,lr,classification,state,phase,val_classification,val_state,val_phase,seconds")
-checkpoints=sorted(DEST.glob("*/*.pt"))
-assert len(checkpoints)==30
+checkpoints=sorted([*DEST.glob("*/s*_w1.pt"),*DEST.glob("gate/s*_w0.pt")])
+assert len(checkpoints)==18
 for path in checkpoints:
     obj=torch.load(path,map_location="cpu",weights_only=True)
     seed,w=obj["seed"],obj["weight"]

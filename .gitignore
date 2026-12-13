@@ -19,3 +19,7 @@ runs/
 *.aux
 *.log
 *.synctex.gz
+
+# Local solver caches, archives and separate manuscript checkout
+/local/
+/Paper-3-Body/
