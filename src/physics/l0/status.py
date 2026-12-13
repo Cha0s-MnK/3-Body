@@ -56,7 +56,7 @@ if __name__=="__main__":
     rows = list(summary(items))
     print(now, len(rows), Counter(a[1] for a in rows))
     print("steps",sum(a[3] for a in rows),"started",sum(a[3]>0 for a in rows),
-          "both started",sum(min(a[5:7])>0 for a in rows))
+          "96/144 started",sum(all(t["steps"] for t in r["tracks"][:2]) for r in items))
     print("channels",Counter(a[8] for a in rows if a[8]))
     print("tiers",Counter(a[4] for a in rows))
     print("confirmation stages",Counter(tuple(len(t["stages"]) for t in r["tracks"][-2:]) for r in items))
