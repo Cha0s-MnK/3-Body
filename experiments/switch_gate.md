@@ -1,0 +1,7 @@
+# Can a classifier select safe early exits?
+
+Run switch_gate.py with the archive paths as in orbit_frame.md. The predictor uses only the initial state, the first qualifying 5 a0 outbound candidate and two analytic approximations. The training target is whether the energy-corrected candidate passes every strict check. Fit a logistic readout on standardized log features and 128 fixed random ReLU features. The cutoff accepts the largest validation prefix within the stated empirical error fraction. No tied scores are split. Infinite threshold accepts nothing. A cutoff supplies no out-of-sample error guarantee.
+
+This is an offline, paired assessment. Use full integration for all cases that are not selected. At eta 0.15 and a 2048-step cap, the zero-validation-error learned gate selects 90/278 validation and 169/577 test examples. All 169 selected test predictions pass. Full fallback yields 526/577 in total. The estimate of 39617 skipped steps excludes the costs of localizing additional events and making predictions. At 1% validation tolerance, 5/359 early predictions fail and 525/577 pass after fallback. The tide-only and velocity-discrepancy-only scores are exploratory comparators.
+
+See [the CSV](switch_gate.csv) for separate mass ranges and thresholds. The test set was used for earlier experiments and should not serve as a fresh confirmatory sample. No comparison of wall times with AR-chain+ follows from these counts.
