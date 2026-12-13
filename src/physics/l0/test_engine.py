@@ -122,6 +122,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(a[0],"window")
         self.assertLess(np.max(abs(matrix(a[2])[:,1:]-independent(s,[4])[0])),1e-8)
 
+    def test_archived_brutus(self):
+        with np.load(ROOT/"local/blind/reference.npz") as d:
+            ids = np.flatnonzero((d["k"] >= 0) & (d["t"] < 50))
+            picked = [next(i for i in ids if d["k"][i] == k) for k in range(3)]
+            for i in picked:
+                a = chunk(initial(d["x"][i]),1,60,20000,legacy=1)
+                self.assertEqual(a[0],"event")
+                self.assertEqual(a[2]["k"],d["k"][i])
+                self.assertLess(abs(float(a[2]["t"])-d["t"][i]),1e-5)
+                self.assertLess(np.max(abs(matrix(a[2])[:,1:]-d["s"][i])),1e-5)
+
     def test_invalid(self):
         s = binary()
         s["s"][0] = "-1"
