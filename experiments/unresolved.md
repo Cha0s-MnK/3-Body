@@ -1,0 +1,5 @@
+# Unresolved entry audit
+
+Run unresolved.py from the same ZIP folder as all_entries.py. The reference sets are the 121 unconfirmed and 22 disputed independent Broad test entries. For each step setting, overlap counts the intersection with the preceding setting among physically valid candidates. Consistent also requires matching pair and the same time and state tolerances as the ML experiment. High drift denotes an absolute total energy change above 1e-5 in simulation units. Median times are in initial binary periods over candidate exits only.
+
+The 0.05 and 0.025 runs each return five candidates among 121 unconfirmed entries, yet the sets are disjoint. For the 22 disputed encounters only two candidates overlap, and neither agrees on all criteria. Even small total energy errors do not establish a converged endpoint. Both step size and integration budget vary, so this is a numerical sensitivity check. Do not promote any of these outputs to Brutus labels.

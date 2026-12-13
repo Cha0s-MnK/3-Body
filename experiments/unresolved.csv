@@ -1,0 +1,9 @@
+eta,limit,group,n,exits,steps,exits_with_high_drift,median_time_P0,overlap,consistent
+0.15,2048,window_unconfirmed,121,10,173518,7,47.47866,,
+0.15,2048,precision_disagreement,22,5,43010,3,31.28433,,
+0.1,4096,window_unconfirmed,121,11,328584,5,64.37478,5,0
+0.1,4096,precision_disagreement,22,8,78666,1,27.90405,4,0
+0.05,8192,window_unconfirmed,121,5,668483,0,35.82316,3,0
+0.05,8192,precision_disagreement,22,5,175768,0,40.7019,3,0
+0.025,16384,window_unconfirmed,121,5,1331432,0,49.33683,0,0
+0.025,16384,precision_disagreement,22,7,338123,0,40.76348,2,0
