@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="424" viewBox="0 0 850 424">
+<title>Role of phase in binary escape predictions</title>
+<rect width="850" height="424" fill="white"/><g fill="#162D43" font-family="Arial,sans-serif">
+<text x="22" y="32" font-size="21" font-weight="700">Which encounters benefit from relaxing phase?</text>
+<text x="22" y="57" font-size="14" font-weight="400">Mean pass rate across three seeds. Each bar uses the same 0–100% scale.</text>
+<rect x="215" y="79" width="12" height="12" fill="#174868"/>
+<text x="233" y="90" font-size="13" font-weight="400">Strict</text>
+<rect x="326" y="79" width="12" height="12" fill="#029881"/>
+<text x="344" y="90" font-size="13" font-weight="400">Same predictions, free phase</text>
+<rect x="590" y="79" width="12" height="12" fill="#BB582B"/>
+<text x="608" y="90" font-size="13" font-weight="400">Retrained without phase loss</text>
+<text x="22" y="143" font-size="15" font-weight="600">All 453 encounters</text>
+<rect x="215" y="113" width="555" height="14" fill="#EDF2F6"/>
+<rect x="215" y="113" width="64.93" height="14" fill="#174868"/>
+<text x="779" y="125" font-size="13" font-weight="400">11.7%</text>
+<rect x="215" y="132" width="555" height="14" fill="#EDF2F6"/>
+<rect x="215" y="132" width="194.80" height="14" fill="#029881"/>
+<text x="779" y="144" font-size="13" font-weight="400">35.1%</text>
+<rect x="215" y="151" width="555" height="14" fill="#EDF2F6"/>
+<rect x="215" y="151" width="212.77" height="14" fill="#BB582B"/>
+<text x="779" y="163" font-size="13" font-weight="400">38.3%</text>
+<text x="22" y="216" font-size="15" font-weight="600">291 retained</text>
+<rect x="215" y="186" width="555" height="14" fill="#EDF2F6"/>
+<rect x="215" y="186" width="97.90" height="14" fill="#174868"/>
+<text x="779" y="198" font-size="13" font-weight="400">17.6%</text>
+<rect x="215" y="205" width="555" height="14" fill="#EDF2F6"/>
+<rect x="215" y="205" width="277.18" height="14" fill="#029881"/>
+<text x="779" y="217" font-size="13" font-weight="400">49.9%</text>
+<rect x="215" y="224" width="555" height="14" fill="#EDF2F6"/>
+<rect x="215" y="224" width="299.43" height="14" fill="#BB582B"/>
+<text x="779" y="236" font-size="13" font-weight="400">54.0%</text>
+<text x="22" y="289" font-size="15" font-weight="600">162 exchanges</text>
+<rect x="215" y="259" width="555" height="14" fill="#EDF2F6"/>
+<rect x="215" y="259" width="5.71" height="14" fill="#174868"/>
+<text x="779" y="271" font-size="13" font-weight="400">1.0%</text>
+<rect x="215" y="278" width="555" height="14" fill="#EDF2F6"/>
+<rect x="215" y="278" width="46.82" height="14" fill="#029881"/>
+<text x="779" y="290" font-size="13" font-weight="400">8.4%</text>
+<rect x="215" y="297" width="555" height="14" fill="#EDF2F6"/>
+<rect x="215" y="297" width="57.10" height="14" fill="#BB582B"/>
+<text x="779" y="309" font-size="13" font-weight="400">10.3%</text>
+<text x="22" y="362" font-size="15" font-weight="600">54 long resonances</text>
+<rect x="215" y="332" width="555" height="14" fill="#EDF2F6"/>
+<rect x="215" y="332" width="0.00" height="14" fill="#174868"/>
+<text x="779" y="344" font-size="13" font-weight="400">0.0%</text>
+<rect x="215" y="351" width="555" height="14" fill="#EDF2F6"/>
+<rect x="215" y="351" width="0.00" height="14" fill="#029881"/>
+<text x="779" y="363" font-size="13" font-weight="400">0.0%</text>
+<rect x="215" y="370" width="555" height="14" fill="#EDF2F6"/>
+<rect x="215" y="370" width="0.00" height="14" fill="#BB582B"/>
+<text x="779" y="382" font-size="13" font-weight="400">0.0%</text>
+<text x="22" y="411" font-size="13" font-weight="400">Long resonances overlap the retained and exchange groups. All bars use learned routing.</text>
+</g></svg>
