@@ -44,8 +44,7 @@ def observables(x,a):
 def train(compact=False,direct=False):
     prefix="compact_" if compact else ""
     if direct:
-        assert not compact
-        prefix="direct_"
+        prefix+="direct_"
     x=np.load(OLD/"inputs.npy",mmap_mode="r")[TRAIN]
     a=np.load(ROOT/"compact.npy") if compact else np.load(OLD/"outputs_full.npy",mmap_mode="r")[TRAIN]
     ok=a[:,0]>=0

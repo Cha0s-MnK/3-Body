@@ -182,4 +182,4 @@ if __name__=="__main__":
         point("fine",["net","medium","coarse","learned","random","confidence","cost"],w)
         point("fine_tight",["tight"],w)
         compare("fine",["medium","coarse","learned","random","net","confidence","cost","law24","direct"],w)
-        compare("fine_tight",["tight","law_tight24","law24","net"],w)
+        compare("fine_tight",["tight","law_tight24","direct_tight","law24","net"],w)

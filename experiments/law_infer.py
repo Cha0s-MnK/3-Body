@@ -12,7 +12,7 @@ class Law:
         self.direct=direct
         self.nets=[]
         for seed in SEEDS:
-            prefix="direct_" if direct else ("compact_" if compact else "")
+            prefix=("compact_" if compact else "")+("direct_" if direct else "")
             d=torch.load(ROOT/(prefix+f"law{seed}.pt"),weights_only=True,map_location="cpu")
             model=distribution(4 if direct else 3)
             model.load_state_dict(d["model"])
