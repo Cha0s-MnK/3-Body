@@ -8,12 +8,13 @@ from stage_gpu import Compile,Buffer,Step,Com,roots,Jacobi,solve
 from stage_clock import finish
 
 
-def batch(kernel,x,limit=16384):
+def batch(kernel,x,limit=16384,eta=.05,accept=None):
     n=len(x)
     m=x[:,:3]
     z=np.zeros((n,1))
     initial=Com(m,np.c_[x[:,3],z,z,x[:,6:9]],np.c_[x[:,4:6],z,x[:,9:]])
-    state=np.c_[initial.reshape(n,18),m,z,200*np.pi/np.sqrt(1-m[:,2]),z+.05,z,z]
+    step=np.broadcast_to(np.asarray(eta),(n,))[:,None]
+    state=np.c_[initial.reshape(n,18),m,z,200*np.pi/np.sqrt(1-m[:,2]),step,z,z]
     out=np.full((n,14),np.nan)
     out[:,0]=-1
     steps=np.zeros(n,int)
@@ -35,6 +36,9 @@ def batch(kernel,x,limit=16384):
             i,k,s,dt=roots(a,b,m[rows],h,20)
             j=rows[i]
             u,r=Jacobi(s,m[j],k)
+            if accept is not None:
+                keep_event=accept(m[j],k,u,r)
+                j,i,k,u,r,dt=[z[keep_event] for z in (j,i,k,u,r,dt)]
             out[j]=np.c_[k,(state[hit[i],21]+dt)*np.sqrt(1-m[j,2])/(2*np.pi),u,r]
             state[hit,:18]=b.reshape(-1,18)
             state[hit,21]+=h
