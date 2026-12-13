@@ -1,0 +1,11 @@
+campaign,group,n,negative_E0,steps,in_refined_training
+million_v1,exit_lt10,685757,566733,744380532,627126
+million_v1,exit_10_30,72673,72673,220591900,21937
+million_v1,exit_ge30,65151,65151,325684840,7351
+million_v1,missing_at_step_cap,153927,153904,1260969984,0
+million_v1,missing_below_step_cap,71068,53577,263633666,0
+law_fine,exit_lt10,39226,32575,343991208,
+law_fine,exit_10_30,4308,4308,109862715,
+law_fine,exit_ge30,6229,6229,402913107,
+law_fine,missing_at_step_cap,171,171,44826624,
+law_fine,missing_below_step_cap,10066,9042,839119161,
