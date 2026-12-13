@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="480" viewBox="0 0 860 480">
+<title>Selective prediction on the held-out ranking pool</title>
+<rect width="860" height="480" fill="white"/><g fill="#183852" font-family="Arial,sans-serif">
+<text x="25" y="36" font-weight="700" font-size="22">How many encounters can the neural model handle?</text>
+<text x="25" y="64" font-weight="400" font-size="14">300,000 held-out draws ranked by estimated reliability. Scores ignore binary phase.</text>
+<text x="25" y="104" font-weight="700" font-size="14">Coverage</text>
+<text x="150" y="104" font-weight="700" font-size="14">Selected</text>
+<text x="260" y="104" font-weight="700" font-size="14">Pass fraction against GPU RK4, with missing exits counted as failures</text>
+<text x="25" y="133" font-weight="400" font-size="14">0.1%</text>
+<text x="150" y="133" font-weight="400" font-size="14">300</text>
+<rect x="260" y="120" width="480" height="15" fill="#E4EBF1"/>
+<rect x="260" y="120" width="478.40" height="15" fill="#38648A"/>
+<text x="755" y="133" font-weight="600" font-size="14">99.67%</text>
+<text x="25" y="164" font-weight="400" font-size="14">0.2%</text>
+<text x="150" y="164" font-weight="400" font-size="14">600</text>
+<rect x="260" y="151" width="480" height="15" fill="#E4EBF1"/>
+<rect x="260" y="151" width="477.60" height="15" fill="#078373"/>
+<text x="755" y="164" font-weight="600" font-size="14">99.50%</text>
+<text x="25" y="195" font-weight="400" font-size="14">0.5%</text>
+<text x="150" y="195" font-weight="400" font-size="14">1,500</text>
+<rect x="260" y="182" width="480" height="15" fill="#E4EBF1"/>
+<rect x="260" y="182" width="476.80" height="15" fill="#38648A"/>
+<text x="755" y="195" font-weight="600" font-size="14">99.33%</text>
+<text x="25" y="226" font-weight="400" font-size="14">1%</text>
+<text x="150" y="226" font-weight="400" font-size="14">3,000</text>
+<rect x="260" y="213" width="480" height="15" fill="#E4EBF1"/>
+<rect x="260" y="213" width="476.16" height="15" fill="#38648A"/>
+<text x="755" y="226" font-weight="600" font-size="14">99.20%</text>
+<text x="25" y="257" font-weight="400" font-size="14">5%</text>
+<text x="150" y="257" font-weight="400" font-size="14">15,000</text>
+<rect x="260" y="244" width="480" height="15" fill="#E4EBF1"/>
+<rect x="260" y="244" width="468.61" height="15" fill="#38648A"/>
+<text x="755" y="257" font-weight="600" font-size="14">97.63%</text>
+<text x="25" y="288" font-weight="400" font-size="14">10%</text>
+<text x="150" y="288" font-weight="400" font-size="14">30,000</text>
+<rect x="260" y="275" width="480" height="15" fill="#E4EBF1"/>
+<rect x="260" y="275" width="457.15" height="15" fill="#38648A"/>
+<text x="755" y="288" font-weight="600" font-size="14">95.24%</text>
+<text x="25" y="319" font-weight="400" font-size="14">20%</text>
+<text x="150" y="319" font-weight="400" font-size="14">60,000</text>
+<rect x="260" y="306" width="480" height="15" fill="#E4EBF1"/>
+<rect x="260" y="306" width="431.22" height="15" fill="#38648A"/>
+<text x="755" y="319" font-weight="600" font-size="14">89.84%</text>
+<text x="25" y="350" font-weight="400" font-size="14">50%</text>
+<text x="150" y="350" font-weight="400" font-size="14">150,000</text>
+<rect x="260" y="337" width="480" height="15" fill="#E4EBF1"/>
+<rect x="260" y="337" width="323.10" height="15" fill="#38648A"/>
+<text x="755" y="350" font-weight="600" font-size="14">67.31%</text>
+<text x="25" y="381" font-weight="400" font-size="14">100%</text>
+<text x="150" y="381" font-weight="400" font-size="14">300,000</text>
+<rect x="260" y="368" width="480" height="15" fill="#E4EBF1"/>
+<rect x="260" y="368" width="170.73" height="15" fill="#38648A"/>
+<text x="755" y="381" font-weight="600" font-size="14">35.57%</text>
+<text x="25" y="422" font-weight="700" font-size="15">Brutus independently confirmed 597 passes among the top 600. Only one was an exchange.</text>
+<text x="25" y="449" font-weight="400" font-size="14">Other bars use numerical GPU labels. The screening policy favors retained binaries.</text>
+</g></svg>
