@@ -1,3 +1,5 @@
+[六批数据总表与复核方法](inventory.md)覆盖全部正式实验。下文只核验早期四份档案。
+
 # Brutus snapshot audit
 
 Run `python /path/to/data/validation/audit_endpoints.py` from the folder containing the four original ZIPs with Python 3.12 and NumPy 2.3.5. Leave assertions enabled. The script reads the archives in memory. The original ZIPs are external inputs.
