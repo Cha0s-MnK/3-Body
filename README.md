@@ -12,7 +12,9 @@
 
 [按持续时间审计](experiments/duration_moe.csv)发现，旧带相位专家在 453 个同域测试例中，全部严格通过都来自短于 10 P₀ 的组。其余 69 例在三个种子下均为零通过。第一批百万数据里，达到 30 P₀ 才找到出口的 65,151 例中仅 7,351 例进入加密训练集。
 
-**下一步先补长时精确积分。** [选样与积分协议](docs/long-exit.md)已冻结 4,096 例先导与包含它们的 65,536 例扩展清单，尚未运行新积分。区分暂时捕获、束缚回返和数值预算不足，再训练直接末态模型。核心指标为正确替代的传统积分成本占比，以及同等精度下整段直接 N 体模拟的净加速。
+**新主实验按初始参数逐层加密。** [九维候选序列](data/manifests/nested_v1.csv)从 256 组累积至 65,536 组，另设固定验证和测试。每个初值都进入精确积分队列，随访到有依据的物理结局。长寿命比例由动力学产生。[旧配额](docs/long-exit.md)只作偏差审计。
+
+[多通道末态协议](docs/endpoints.md)覆盖双星加逃逸星、全解离、临界逃逸、束缚与回返。新初值已生成，积分与训练尚未启动。用固定测试集比较各层学习曲线，同时考核正确替代的传统积分成本和整段直接 N 体模拟的净加速。
 
 ## 900 例孤立近遇回归基线
 
@@ -33,7 +35,7 @@
 [数据审计](data/validation/README.md)覆盖早期 10,000 个输入和 8,052 个已确认出口。[百万样本](experiments/million.md)和[加密积分](experiments/refined.md)提供数值训练标签。原始压缩包、模型权重和工作缓存保留在本地。早期报告中的计时未重跑，以下资料只用于复核历史结果。
 
 
-## Historical isolated benchmark
+## Historical isolated benchmark (legacy 2+1 only)
 
 Start with an inward-moving single star at 5 a₀ from the initial binary's center of mass. Use Newtonian point masses with G = Mtot = a₀ = 1. The proposed encoding uses 12 inputs (three masses, three independent position components and six velocity components in an encounter frame) and 13 continuous targets (elapsed time, six relative position and six relative velocity components). Preserve the initial frame and body IDs through exchanges.
 

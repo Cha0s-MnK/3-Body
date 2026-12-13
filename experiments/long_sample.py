@@ -1,4 +1,4 @@
-"""Freeze nested development samples for long integrations. Writes no labels."""
+"""Historical quota audit only. Never use as the nested scaling dataset."""
 import csv
 import hashlib
 from pathlib import Path
