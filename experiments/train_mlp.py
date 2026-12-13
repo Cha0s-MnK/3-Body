@@ -6,10 +6,11 @@ import numpy as np
 
 def Train(X,Y,k,tr,width,seed):
     rng = np.random.default_rng(seed)
-    dims = [X.shape[1],width,width,42]
+    outputs = Y.shape[1]
+    dims = [X.shape[1],width,width,3+3*outputs]
     params = []
     for a,b in zip(dims,dims[1:]):
-        params.extend([(rng.standard_normal((a,b))*np.sqrt((.05 if b==42 else 2)/a)).astype('f'),np.zeros(b,'f')])
+        params.extend([(rng.standard_normal((a,b))*np.sqrt((.05 if b==dims[-1] else 2)/a)).astype('f'),np.zeros(b,'f')])
     M,V = [[np.zeros_like(p) for p in params] for _ in range(2)]
     step = 0
     for epoch in range(60):
@@ -28,10 +29,10 @@ def Train(X,Y,k,tr,width,seed):
             prob = np.exp(logits-logits.max(1,keepdims=True))
             prob /= prob.sum(1,keepdims=True)
             prob[rows,label] -= 1
-            residual = pred[:,3:].reshape(-1,3,13)[rows,label]-Y[idx]
+            residual = pred[:,3:].reshape(-1,3,outputs)[rows,label]-Y[idx]
             delta = np.zeros_like(pred)
             delta[:,:3] = prob
-            delta[:,3:].reshape(-1,3,13)[rows,label] = np.clip(residual,-1,1)
+            delta[:,3:].reshape(-1,3,outputs)[rows,label] = np.clip(residual,-1,1)
             delta /= len(idx)
             dz = (delta@h.T)*(z>0)
             da = (dz@v.T)*(a>0)

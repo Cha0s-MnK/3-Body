@@ -13,6 +13,7 @@ The [archive audit](data/validation/README.md) recovers 8,052 accepted endpoints
 - [Classifier study](experiments/switch_gate.md) and [online timings](experiments/online_gate.md) show when selective propagation saves steps and when screening costs erase the savings.
 
 - [Component and phase diagnostics](experiments/diagnostics.md) identify sensitivity to the inner orbit and the outer direction.
+- [Direction and magnitude tests](experiments/geometry_errors.md) isolate binary azimuth errors and compare two matched output layers across three seeds.
 - [Full test population](experiments/all_entries.md) includes the 143 entries without accepted endpoints in timing.
 - [Volume-only v2](data/manifests/README.md) has a frozen design and 8,000 reproducible initial conditions. No new reference labels yet.
 
