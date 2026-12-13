@@ -1,0 +1,7 @@
+seed,split,n,pair,time,outer_pos,outer_vel,inner_pos,inner_vel,all,exact_outer,exact_inner,exact_state
+42,iid,453,342,180,18,52,209,4,0,0,8,180
+42,heavy,124,63,41,3,15,25,5,0,0,3,41
+73,iid,453,350,174,12,63,221,8,0,1,5,174
+73,heavy,124,73,48,5,13,26,1,0,0,4,48
+104,iid,453,352,177,18,62,220,10,0,0,11,177
+104,heavy,124,61,37,6,9,22,0,0,0,2,37
