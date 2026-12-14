@@ -62,7 +62,18 @@ def main():
     if not np.array_equal(coarse[:,18:21],m) or not np.all(coarse[:,23]==.00625):
         raise ValueError('input mismatch')
     kernel=compile_kernel()
-    for periods in (100,1000):
+    for periods in (100,1000,10000):
+        if periods==10000:
+            # Standalone supplement, restricted to consistent 1000-period windows.
+            paired=(coarse[:,24]==-1)&(fine[:,24]==-1)
+            paired &= (coarse[:,21]>=coarse[:,22])&(fine[:,21]>=fine[:,22])
+            paired &= abs(coarse[:,21]-fine[:,21])<=1e-5
+            diff=(coarse[:,:18]-fine[:,:18]).reshape(-1,6,3)
+            paired &= np.linalg.norm(diff,axis=2).max(1)<=1e-5
+            for a in (coarse,fine):
+                paired &= abs(inv(m,a[:,:18].reshape(-1,3,6))-I).max(1)<=1e-8
+            ids,m,I,coarse,fine=[a[paired] for a in (ids,m,I,coarse,fine)]
+            print('eligible for 10000',len(ids),flush=True)
         dest=ROOT/f'tail_{periods}.npz'
         if dest.exists():
             with np.load(dest) as d:
