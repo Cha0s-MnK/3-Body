@@ -1,5 +1,7 @@
 """Offline phase-resolving baseline. No host writes."""
 import json
+import os
+from time import perf_counter
 import sys
 from pathlib import Path
 
@@ -126,11 +128,29 @@ def main(folder):
     train,val=[dict(np.load(folder/f'{name}.npz')) for name in ('train','validation')]
     assert not set(map(tuple,train['x']))&set(map(tuple,val['x']))
     metrics={}
-    # Charge every unresolved validation case to the denominator separately.
-    for seed in [42,73,104]:
-        for residual in (False,True):
+    from cuda_train import ensemble
+    seeds=[42,73,104]
+    timings=[]
+    device=os.environ.get('HANDOFF_DEVICE','auto')
+    if device not in ('cpu','cuda','auto'):
+        raise ValueError(device)
+    use_gpu=device=='cuda' or (device=='auto' and torch.cuda.is_available())
+    for residual in (False,True):
+        start=perf_counter()
+        if use_gpu:
+            try:
+                group=ensemble(*arrays(train,residual),residual,seeds,model)
+            except (RuntimeError,ArithmeticError) as exc:
+                if device=='cuda':
+                    raise
+                print('CUDA failure, retrying on CPU',repr(exc),flush=True)
+                use_gpu=False
+        if not use_gpu:
+            group=[fit(train,seed,residual) for seed in seeds]
+        timings.append(dict(residual=residual,device='cuda' if use_gpu else 'cpu',
+                            seconds=perf_counter()-start,n=len(train['id'])))
+        for seed,ck in zip(seeds,group,strict=True):
             name=('residual_' if residual else '')+str(seed)
-            ck=fit(train,seed,residual)
             path=folder/f'model_{name}.pt'
             torch.save(ck,path)
             pred=predict(val['x'],torch.load(path,weights_only=True))
@@ -142,6 +162,7 @@ def main(folder):
     metrics['constant']=score(val,np.full(len(val['k']),np.bincount(train['k']).argmax()),
                               np.full(len(val['k']),np.median(train['dt'])),
                               np.broadcast_to(np.median(train['state'],axis=0),val['state'].shape))
+    (folder/'timings.json').write_text(json.dumps(timings,indent=2))
     (folder/'metrics.json').write_text(json.dumps(metrics,indent=2,allow_nan=False))
     print({key:d['all'] for key,d in metrics.items()})
 
