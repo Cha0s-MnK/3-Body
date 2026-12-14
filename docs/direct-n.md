@@ -62,6 +62,6 @@
 
 1. 已完成候选初值生成、前缀一致性、入口动力学与去重检查。L0 固定为训练序列前 256 个初值。
 2. 重新积分全部 L0 和独立验证序列前 64 组，完成每个预设窗口后再训练，记录未决数。冻结盲测集。首批模型只作离线对照。
-3. 检验首次出口漏检、同一时刻状态和外飞回返。验证实际宿主切换开销、外扰时限与误放行风险后，再考虑回写。L1 及正式 scaling 需使用一致的标签版本和完整验证协议。
+3. 检验首次出口漏检、同一时刻状态和外飞回返。验证实际宿主切换开销、外扰时限与误放行风险后，再考虑回写。[L1 增量队列](../experiments/handoff.md#l1-增量队列)已与 L0 尾部并行启动。正式 scaling 需使用一致的标签版本和完整验证协议。
 
 方法参考包括 [Sobol 序列的平衡性与前缀约束](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.qmc.Sobol.html)和 [PyTorch SobolEngine](https://docs.pytorch.org/docs/stable/generated/torch.quasirandom.SobolEngine.html)。
