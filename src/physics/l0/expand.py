@@ -36,6 +36,8 @@ def jobs(x,level,window,tiers,key):
 
 
 def phase(x,level,window,tiers,workers,key):
+    if not 0<window<=256:
+        raise ValueError('Maximum handoff window is 256 P0')
     d=folder(level)
     done=d/f'complete_{window}_{tiers}.json'
     if done.exists():
@@ -78,9 +80,9 @@ def main(level):
             if (d/'PAUSE').exists():
                 return
             sleep(45)
-        phase(x,level,100,2,4,key)
-        for window in (100,1000,10000):
-            phase(x,level,window,4,2,key)
+        phase(x,level,100,2,14 if level==3 else 6,key)
+        for window in (100,256):
+            phase(x,level,window,4,10 if level==2 else 14,key)
 
 
 if __name__=='__main__':

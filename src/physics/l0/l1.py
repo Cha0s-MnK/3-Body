@@ -62,6 +62,8 @@ def snapshot(dest):
 
 
 def tasks(x,key,window,tiers):
+    if window>256:
+        raise ValueError('Retired window')
     for i in range(256,1024):
         p=path(i)
         start=e.initial(x[i])
@@ -151,6 +153,8 @@ def train(window,x):
 
 
 def main():
+    if data_only():
+        raise SystemExit('Use cap256.py for L0/L1')
     h.DIR=DIR
     e.EXE=h.BIN
     x=design()
@@ -159,7 +163,7 @@ def main():
         old=h.read(L0/f'train_{i:03}.json')
         if old['key']!=key or old['start']!=e.initial(x[i]):
             raise ValueError(('L0 mismatch',i))
-    for window,tiers in [(100,2),(100,4),(1000,4),(10000,4)]:
+    for window,tiers in [(100,2),(100,4),(256,4)]:
         done=DIR/f'complete_{window}_{tiers}.json'
         if (DIR/'PAUSE').exists():
             raise SystemExit('Paused')
