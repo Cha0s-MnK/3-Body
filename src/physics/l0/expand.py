@@ -69,7 +69,10 @@ def main(level):
     if h.read(location(0))['key']!=key:
         raise ValueError('L0 solver mismatch')
     with h.single_writer(d):
-        previous=ROOT/str(LEVELS[level][0])/'metrics.json'
+        if l1.data_only():
+            previous=folder(level-1)/'complete_100_2.json'
+        else:
+            previous=ROOT/str(LEVELS[level][0])/'metrics.json'
         print('Waiting for',previous,flush=True)
         while not previous.exists():
             if (d/'PAUSE').exists():

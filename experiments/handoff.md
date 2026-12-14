@@ -108,3 +108,19 @@ python -B src/physics/l0/expand.py 3
 [4,096 前缀逐模型结果](handoff_early_4096.json)冻结时 3,893 个初值已完成首轮比较，3,156 条满足早期标签要求。含 355 条至少 10 P₀ 的轨迹和 351 条束缚外飞，两类可重叠。已逐值核对上轮 1,600 条训练标签及 57 条开发标签。L2 新增 3,072 组随后全部完成首轮，2,479 组有出口，347 组进入升精度复算，246 组到达 100 P₀ 窗口。L3 已启动。
 
 两层各 96 单元、500 步的 CUDA 基线中，解析残差模型三个种子的时间相对误差中位数均值从 7.73% 降到 4.50%。长时分类各答对 7/11，束缚外飞分类各答对 4/8。六个模型完整相位严格通过均为 0/57。时间误差的下降尚不足以证明困难样本能可靠交接，固定步数也无法证明训练已经收敛。
+
+## 12 月 14 日 20:15 起仅生成数据
+
+本会话已停用训练，之前的训练安排仅供历史复现。保留 local/handoff_build/DATA_ONLY 和 local/early_handoff/PAUSE。L0 与 L1 完成窗口时只冻结数据和审计表。L2、L3 重启时使用上一级首轮完成标志，不依赖训练指标。各层仍然保留未决检查点。高精度标签与 GPU 候选严格隔离。
+
+以下是本机各队列的独立续算命令。只在对应写入进程已退出、无积分暂停标志时续算，保留 DATA_ONLY。L0、L1 的日志分别在 local/handoff_build 下的 data0 和 data1，L2、L3 为 l2 和 l3，GPU 为 tail_gpu。旧 pipeline 和 l1 日志末尾的暂停是切换模式时的正常退出。
+
+~~~powershell
+python -B src/physics/l0/continue_handoff.py 10000
+python -B src/physics/l0/l1.py
+python -B src/physics/l0/expand.py 2
+python -B src/physics/l0/expand.py 3
+python -B src/physics/l0/preview_tail.py
+~~~
+
+GPU 从前两轮筛查剩余的 3,258 组继续，复用原 0.00625 轨迹并增加 0.003125 档。100 和 1,000 P₀ 分别设置两档步数上限 262,144 / 524,288 和 2,621,440 / 5,242,880。每 256 个计算块存盘。单独保留 local/fp64_preview 下的 tail_100.npz 和 tail_1000.npz，后者包含前者通过的样本，不能相加。达到步数上限不代表已积分至时间上限。首个窗口新增 160 条 FP64 候选，不计入 MPFR 标签。

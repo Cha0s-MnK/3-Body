@@ -87,6 +87,9 @@ def prepare(n,x):
 
 
 def main():
+    if (LOCAL/'handoff_build/DATA_ONLY').exists():
+        print('Training disabled')
+        return
     x=design()
     env=os.environ.copy()
     env['PYTHONPATH']=str(LOCAL/'torchlib')+os.pathsep+env.get('PYTHONPATH','')

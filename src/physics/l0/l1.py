@@ -99,12 +99,17 @@ def process(job):
         return 'error'
 
 
+def data_only():
+    return (LOCAL/'handoff_build/DATA_ONLY').exists()
+
+
 def train(window,x):
     base=LOCAL/f'handoff_{window}p_4tiers'
     out=LOCAL/f'handoff_l1_{window}p_4tiers'
-    if not (base/'metrics.json').exists():
+    marker='audit.csv' if data_only() else 'metrics.json'
+    if not (base/marker).exists():
         print('Awaiting matched L0 snapshot',window,flush=True)
-    while not (base/'metrics.json').exists():
+    while not (base/marker).exists():
         if (DIR/'PAUSE').exists():
             raise SystemExit('Paused')
         sleep(60)
@@ -136,6 +141,9 @@ def train(window,x):
         w.writerow(['split','id','label','solver_status'])
         for split,i,s in labels:
             w.writerow([split,i,'resolved' if s=='exit' else 'unresolved',s])
+    if data_only():
+        print('data only',window,len(data['id']),flush=True)
+        return
     env=os.environ.copy()
     env['PYTHONPATH']=str(LOCAL/'torchlib')+os.pathsep+env.get('PYTHONPATH','')
     subprocess.run([sys.executable,'-B',HERE/'train_handoff.py',out],env=env,check=True)
@@ -161,7 +169,7 @@ def main():
             jobs=list(tasks(x,key,window,tiers))
             print(window,tiers,len(jobs),snapshot(DIR/'live.csv'),flush=True)
             counts=Counter()
-            with ThreadPoolExecutor(6) as pool:
+            with ThreadPoolExecutor(8 if data_only() else 6) as pool:
                 for n,f in enumerate(as_completed([pool.submit(process,j) for j in jobs]),1):
                     counts[f.result()]+=1
                     if n%32==0 and not counts['paused']:
@@ -170,7 +178,8 @@ def main():
             if counts['paused'] or counts['error'] or (DIR/'PAUSE').exists():
                 raise SystemExit('Paused or errors, restart after checking logs')
             e.atomic(done,dict(key=key,window=window,tiers=tiers))
-        if tiers==4 and not (LOCAL/f'handoff_l1_{window}p_4tiers/metrics.json').exists():
+        marker='labels.csv' if data_only() else 'metrics.json'
+        if tiers==4 and not (LOCAL/f'handoff_l1_{window}p_4tiers'/marker).exists():
             train(window,x)
 
 

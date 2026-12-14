@@ -25,6 +25,9 @@ def stage(window,tiers):
                     if r['status']!='review' or len(r['tracks'])!=tiers:
                         raise ValueError((split,i,r['status']))
         subprocess.run([sys.executable,'-B',HERE/'freeze.py',out],check=True)
+    if (e.ROOT/'local/handoff_build/DATA_ONLY').exists():
+        print('data only',out,flush=True)
+        return
     env=os.environ.copy()
     env['PYTHONPATH']=str(e.ROOT/'local/torchlib')+os.pathsep+env.get('PYTHONPATH','')
     subprocess.run([sys.executable,'-B',HERE/'train_handoff.py',out],env=env,check=True)
