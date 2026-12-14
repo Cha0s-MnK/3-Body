@@ -13,12 +13,14 @@ SRC = ROOT / "local/amuse/src/amuse_brutus"
 EXE = OUT / ("advance.exe" if os.name == "nt" else "advance")
 
 
-def build():
-    OUT.mkdir(exist_ok=True)
+def build(handoff=False):
+    out = ROOT / ("local/handoff_build" if handoff else "local/l0_build")
+    exe = out / ("handoff.exe" if os.name == "nt" else "handoff") if handoff else EXE
+    out.mkdir(exist_ok=True)
     sources = []
     for name in ("Brutus", "Star", "Cluster", "Bulirsch_Stoer"):
         for suffix in (".h", ".cpp"):
-            dest = OUT / (name + suffix)
+            dest = out / (name + suffix)
             s = (SRC / "src" / dest.name).read_text()
             if dest.name == "Brutus.h":
                 s = s.replace("void evolve(mpreal t_end);",
@@ -46,13 +48,16 @@ bool Brutus::advance_one(mpreal end) {
                     "-I", BASE / "ucrt64/include"]
         libs = [BASE / "ucrt64/lib" / f"lib{lib}.dll.a" for lib in ("mpfr", "gmp")]
         env.update(ZIG_GLOBAL_CACHE_DIR=str(BASE/"zigglobal"), ZIG_LOCAL_CACHE_DIR=str(BASE/"ziglocal"))
-    subprocess.run([*compiler, "-O2", "-std=c++14", "-I", SRC/"mpfrc++", "-I", OUT,
-                    HERE/"advance.cpp", *sources, *libs, "-o", EXE], env=env, check=True)
-    files = [*sources, *OUT.glob("*.h"), HERE/"advance.cpp", SRC/"mpfrc++/mpreal.h", EXE]
-    (OUT/"build.json").write_text(json.dumps(
+    if handoff:
+        compiler.append("-DHANDOFF")
+    subprocess.run([*compiler, "-O2", "-std=c++14", "-I", SRC/"mpfrc++", "-I", out,
+                    HERE/"advance.cpp", *sources, *libs, "-o", exe], env=env, check=True)
+    files = [*sources, *out.glob("*.h"), HERE/"advance.cpp", SRC/"mpfrc++/mpreal.h", exe]
+    (out/"build.json").write_text(json.dumps(
         {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in files}, indent=2))
-    print(EXE)
+    print(exe)
 
 
 if __name__ == "__main__":
-    build()
+    import sys
+    build("--handoff" in sys.argv)

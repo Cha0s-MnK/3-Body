@@ -38,9 +38,15 @@ Result classify(const State& s, bool legacy, int active) {
         if(D==0) { three=false; continue; }
         R eout=dot(v,v)/2-M/D;
         if(ein<=floor || eout<=floor || dot(r,v)<=0) three=false;
+#ifdef HANDOFF
+        // Codes 4..6 identify the outer member on a bound outbound orbit.
+        // A marginal orbit may still be weakly coupled (codes 7..9).
+        if(D<20 || dot(r,v)<=0 || ein>=0) continue;
+#else
         if(D<20 || dot(r,v)<=0 || eout<=0 || ein>=0) continue;
         if(legacy) return {k,D};
         if(active>=0 && active!=k) continue;
+#endif
         R sma=-m/(2*ein);
         R h2=dot(x,x)*dot(w,w)-dot(x,w)*dot(x,w);
         R apo=sma*(1+sqrt(std::max(R(0),1-h2/(m*sma))));
@@ -49,9 +55,17 @@ Result classify(const State& s, bool legacy, int active) {
         R u=apo/(D-apo);
         R tide=2*c/m*u*u*u;
         R delta=abs(c*(a/norm(y)+b/norm(z)-m/D));
+#ifdef HANDOFF
+        const R uncertainty=8*delta+floor;
+        if(tide<R("0.001") && -ein*a*b/m>uncertainty) {
+            R energy=eout*m*c/M;
+            return {energy>uncertainty ? k : energy < -uncertainty ? k+4 : k+7,D};
+        }
+#else
         R margin=std::min(-ein*a*b/m,eout*m*c/M);
         if(tide < (active<0 ? R("0.001") : R("0.003")) &&
            margin > (active<0 ? 8 : 4)*delta + floor) return {k,D};
+#endif
     }
     // Conservative outward speed test: an integrated bound on all future
     // relative accelerations is 4 M/(vmin*dmin) while radial speeds >= vmin/2.
