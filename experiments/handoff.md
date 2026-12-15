@@ -184,3 +184,18 @@ L3 在 100 P₀ 窗口内完成了 1,346 组追加精度复核，其中 627 组�
 L3 从 100 P₀ 延至 256 P₀ 的 1,316 组中，119 组获得可信出口（9.04%），923 组未交接，274 组精度未决。L2 和 L3 合计新增 145 个出口，两层整体出口率提高 0.94 个百分点。未决项保留原状态，不据此认定混沌或永久束缚。历史隔离包括 85 条预算受限记录和 1 条晚期出口。
 
 本地快照位于 local/handoff_l0_l3_256p_final。train.csv 和 validation.csv 覆盖所有初值，NPZ 仅含可信出口，complete.json 记录 SHA-256。已复核初值、两档状态一致性、守恒量、交接通道和时间上限。训练 ID 8552 的细档状态转为 FP64 后重算三单星通道会返回 -1。此次导出用原始状态和 75 位十进制算术逐项重验两档三单星判据，最接近阈值的外轨道比能分别高于 10⁻¹² 约 1.80×10⁻²⁰ 和 4.61×10⁻²⁰，均通过，保留 k=3。复查此例请使用 full_precision.json 的两档原始状态。常规 FP64 检查器未改动。
+
+## 12 月 15 日起的 L4 及更高层连续积分
+
+L0–L3 的快照保持冻结。从训练 ID 16384 开始，按原九维 Sobol 序列（seed 21301）每层累计扩至前一层的四倍。L4 新增 49,152 组，L5 新增 196,608 组，L6 新增 786,432 组。分段生成初值，逐项验证 L4 与原清单及本地数组一致。只使用训练序列。以下两个独立进程在本机持续运行，不依赖训练指标，不设单层停机条件。旧脚本无需重启。
+
+- stream256.py 复用 handoff.exe 和原 MPFR 精度档。本机 28 个工作进程共享新初值和复核队列，最多同时打开 12 个 256 组的块。100 P₀ 先检查两档，必要时追加至四档。仍未交接且两档一致的样本续至累计 256 P₀。精度未决记 review，达到上限仍未交接记 pending，导出通道复核不一致记 boundary 并单独保留，不计入正式出口。每层末尾未完成的块可以与下一层并行。
+- stream_gpu.py 独立执行两档 CUDA FP64 筛查，步长系数 0.025 和 0.0125，步数上限分别为 262144 和 524288，同样最多 256 P₀。候选须满足时间、状态、通道和守恒量检查。GPU 最多提前一层，随后等待 MPFR。L4 已筛查 49,152 组，保留 38,471 个候选。所有初值均进入 MPFR 队列，GPU 结果不参与选样或正式出口统计。
+- local/stream256/L层号/起始ID 下每组独立存档。每块复核后保存 snapshot.npz 和含 SHA-256 的 complete.json。all_id 和 status 覆盖全块，id、x、k、dt、period、state 仅覆盖可信出口。GPU 文件单独保存在 local/stream256/gpu。跨层进度用 stream_status.py 查看，小时汇报使用 --save 保留对比基线。unstarted 包括尚未开始的队列项。
+- 保持 local/handoff_build/DATA_ONLY 和 local/early_handoff/PAUSE。local/stream256/PAUSE 可暂停两个驱动，空闲空间低于 12 GiB 时保护检查点并停止派发。各驱动各有排他锁。仅在相应写入者已退出、无暂停标志且磁盘充足时，用本机 Codex Python 在仓库根目录通过 Start-Process -WindowStyle Hidden 分别恢复缺失的驱动，输出和错误分别重定向到 local/stream256 下 cpu 或 gpu 的 .log 和 .err。命令参数如下。
+
+~~~powershell
+python -B -u src/physics/l0/stream256.py
+python -B -u src/physics/l0/stream_gpu.py
+python -B src/physics/l0/stream_status.py --save
+~~~
