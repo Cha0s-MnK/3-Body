@@ -199,3 +199,9 @@ python -B -u src/physics/l0/stream256.py
 python -B -u src/physics/l0/stream_gpu.py
 python -B src/physics/l0/stream_status.py --save
 ~~~
+
+### 12 月 15 日 11:31 的 L5 GPU 筛查和 L4 首批快照
+
+L5 的 196,608 组新增初值已于 10:39 完成双档 FP64 筛查，保留 154,003 个候选。L4 和 L5 共 15 个 GPU 块已核对连续 ID、候选掩码计数和两档累计时长，未发现超过 256 P₀ 的记录。GPU 等待 L5 的 MPFR 队列启动后再筛查 L6。
+
+L4 此时有 2,854 个 MPFR 可信出口，含 455 个长时和 370 个束缚出口。首三个完整快照（ID 16384–17151）已核对 SHA-256、ID、状态映射和出口时间。共 768 组，其中 665 个可信出口、44 个精度未决、59 个到上限仍未交接。快照内的出口已计入 L4 总数，GPU 候选另计。
