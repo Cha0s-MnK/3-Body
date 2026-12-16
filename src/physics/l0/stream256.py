@@ -82,6 +82,17 @@ def outcome(r):
     return None
 
 
+def retry_checkpoint(save, path, record):
+    # A concurrent Windows reader can temporarily prevent atomic replacement.
+    for attempt in range(7):
+        try:
+            return save(path, record)
+        except PermissionError:
+            if attempt == 6:
+                raise
+            time.sleep(.05 * 2**attempt)
+
+
 def advance(job):
     path,r = job
     if r["status"] == "review":
@@ -208,4 +219,6 @@ def run(workers):
 if __name__ == "__main__":
     setup()
     with h.single_writer(ROOT):
+        from functools import partial
+        h.save = partial(retry_checkpoint, h.save)
         run(max(1,min(28,(os.cpu_count() or 2)-2)))
