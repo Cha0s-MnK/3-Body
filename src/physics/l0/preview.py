@@ -10,21 +10,23 @@ sys.path.insert(0,str(HERE.parents[2]/'experiments'))
 from cuda_driver import Call,Ptr,Buffer,Kernel
 
 
-def compile_kernel():
+def compile_kernel(source=None, extra_flags=()):
     lib=LOCAL/'torchlib/torch/lib'
     with os.add_dll_directory(str(lib)):
         builtins=c.WinDLL(str(next(lib.glob("nvrtc-builtins64_*.dll"))))
         dll=c.WinDLL(str(next(lib.glob('nvrtc64_*_0.dll'))))
         prg=Ptr()
-        source=(HERE/'preview.cu').read_bytes()
+        if source is None:
+            source=(HERE/'preview.cu').read_bytes()
         def call(fn,*args):
             rc=getattr(dll,'nvrtc'+fn)(*args)
             if rc:
                 raise RuntimeError(fn,rc)
         call('CreateProgram',c.byref(prg),source,b'preview.cu',0,None,None)
         try:
-            opts=(c.c_char_p*2)(b'--gpu-architecture=compute_89',b'--std=c++17')
-            if dll.nvrtcCompileProgram(prg,2,opts):
+            flags=(b'--gpu-architecture=compute_89',b'--std=c++17',*extra_flags)
+            opts=(c.c_char_p*len(flags))(*flags)
+            if dll.nvrtcCompileProgram(prg,len(flags),opts):
                 size=c.c_size_t()
                 call('GetProgramLogSize',prg,c.byref(size))
                 log=c.create_string_buffer(size.value)

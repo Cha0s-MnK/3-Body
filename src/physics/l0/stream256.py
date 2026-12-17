@@ -34,7 +34,26 @@ def guard():
         raise RuntimeError("Low space: retain 12 GiB for checkpoints and system")
 
 
+def reserve_cpu():
+    """Share one CPU set across stream drivers and all inherited workers."""
+    if os.name == "nt":
+        import ctypes as c
+        api = c.WinDLL("kernel32", use_last_error=True)
+        proc = c.c_void_p(-1)
+        allowed, system = c.c_size_t(), c.c_size_t()
+        if not api.GetProcessAffinityMask(proc,c.byref(allowed),c.byref(system)):
+            raise c.WinError(c.get_last_error())
+        bits = [1 << i for i in range(system.value.bit_length()) if system.value >> i & 1]
+        count = max(1, len(bits)*3//4)
+        mask = allowed.value & sum(bits[-count:])
+        if not mask or not api.SetProcessAffinityMask(proc,c.c_size_t(mask)):
+            raise RuntimeError("Cannot reserve CPU capacity")
+        return mask.bit_count()
+    return max(1,(os.cpu_count() or 1)*3//4)
+
+
 def setup():
+    reserve_cpu()
     if not __debug__:
         raise RuntimeError("Assertions required")
     ROOT.mkdir(exist_ok=True)
@@ -221,4 +240,4 @@ if __name__ == "__main__":
     with h.single_writer(ROOT):
         from functools import partial
         h.save = partial(retry_checkpoint, h.save)
-        run(max(1,min(28,(os.cpu_count() or 2)-2)))
+        run(max(1,min(28,reserve_cpu()-2)))
