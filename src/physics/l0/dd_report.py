@@ -117,6 +117,7 @@ def main():
             if s.l1.channel(np.c_[m[i],z[i]])!=r[i,43]:
                 keep[i]=False
     good=keep&compare(fine,ref)
+    wrong=keep&valid&~good
     old=fp&compare(base,ref)
     result=dict(key=key,seconds=seconds,active=active,complete=not any(active),
                 paired=before,kept=int(keep.sum()),
@@ -125,6 +126,9 @@ def main():
                 unfinished_or_budget=[int(((r[:,43]==-1)&(r[:,39]<r[:,41])).sum()) for r in (a,b)],
                 outside_reference={k:int((keep&(status==k)).sum()) for k in ['boundary','review','pending']},
                 mismatch_ids=(np.flatnonzero(keep&valid&~good)+16384).tolist(),groups={})
+    result.update(mismatch_long=int((wrong&(ref[:,18]>=10*period)).sum()),
+                  mismatch_channel=int((wrong&(ref[:,19]!=fine[:,19])).sum()),
+                  worst_error=float(error(fine[wrong],ref[wrong]).max(initial=0)))
     ix,mp=pending_states(status)
     verified=ix[at_cap[ix]&compare(fine[ix],mp)]
     result['cap_audit']=dict(mpfr_pending=len(ix),dd_both_at_cap=int(((a[ix,39]==a[ix,41])&
